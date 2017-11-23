@@ -26,10 +26,15 @@
 
 RaspbianあるいはRaspbian Liteのイメージをダウンロードする。
 
-マスターサイトは https://www.raspberrypi.org/downloads/raspbian/ にある。
-国内ミラーは Desktop 付きなら http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/ ,
-Desktopが不要なら http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian_lite/images/ から
-日付が新しいものをダウンロードして、展開して、SDカードにddコマンドで書く。
+マスターサイト:　https://www.raspberrypi.org/downloads/raspbian/
+
+国内ミラー:　http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/
+
+デスクトップありイメージ: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/
+
+デスクトップなしイメージ: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian_lite/images/
+
+日付が新しいzipファイルをダウンロードし展開して、SDカードにddコマンドで書く。
 SDカードのデバイスファイルはSL 7ではlsblk -Sコマンドでわかる。
 
 ddコマンドは
