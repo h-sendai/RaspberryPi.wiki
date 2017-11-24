@@ -91,3 +91,5 @@ raspi-configコマンドの 3 Boot Options → B1 Desktop /CLI →
 B3 splash screen Choose graphical splash screen or text bootで
 noを選択する。
 
+あるいは/boot/cmdline.txtからsplash quietの2単語を取り除く。
+
