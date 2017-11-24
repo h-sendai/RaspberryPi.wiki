@@ -73,3 +73,21 @@ apt-getコマンドを使ってソフトウェアのアップデートを行う�
     % sudo apt-get update
     % sudo apt-get upgrade
 
+## 起動後のあれこれ
+
+### デスクトップで起動するのをやめる、piユーザーの自動ログインをやめる
+
+raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちから
+適切なものを選択する。以下のものが選択可能である。
+
+* B1 Console           Text console, requiring user login
+* B2 Console Autologin Text console, automatically logged in as 'pi'
+* B3 Desktop           Desktop GUI, requiring user login
+* B4 Desktop Autologin Desktop GUI, automatically logged in as 'pi' user
+
+### text consoleを選んだあとsplash screenを止める
+
+raspi-configコマンドの 3 Boot Options → B1 Desktop /CLI →
+B3 splash screen Choose graphical splash screen or text bootで
+noを選択する。
+
