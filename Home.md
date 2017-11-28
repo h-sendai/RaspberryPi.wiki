@@ -93,3 +93,41 @@ noを選択する。
 
 あるいは/boot/cmdline.txtからsplash quietの2単語を取り除く。
 
+## クロスコンパイル入門
+
+### コンパイラの準備
+
+https://www.raspberrypi.org/documentation/linux/kernel/building.md
+にしたがって作業。
+
+- git clone https://github.com/raspberrypi/tools ~/tools
+- ~/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin をpathに追加
+
+### kernelコンパイル
+
+外部ライブラリが必要ないという意味で最初にやってみる。
+
+- kernelソースの取得
+
+    git clone --depth=1 https://github.com/raspberrypi/linux
+
+- config作成
+
+    cd linux
+    KERNEL=kernel7
+    make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
+
+- コンパイル
+
+    make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage modules dtbs
+
+### gzipのクロスコンパイル
+
+./configure; make 物件の練習。まずは追加ライブラリが必要なさそうなgzip。
+pathを設定したあと
+
+    CC=arm-linux-gnueabihf-gcc ./configure --host=x86_64-redhat-linux
+    make
+
+
+
