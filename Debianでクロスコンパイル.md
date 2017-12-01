@@ -38,3 +38,23 @@ https://wiki.debian.org/Multiarch/HOWTO に従ってMultiArchの設定をする�
 
     sudo dpkg --add-architecture armhf
     sudo apt-get update
+
+## 例題: less を configure; makeする
+
+libtinfoライブラリが必要なのでapt-get install libtinfo-dev:armhfでセットする:
+
+    debian% sudo apt-get install libtinfo-dev:armhf
+    Building dependency tree       
+    Reading state information... Done
+    The following additional packages will be installed:
+      gcc-6-base:armhf libc6:armhf libgcc1:armhf libtinfo5:armhf
+    Suggested packages:
+      glibc-doc:armhf locales:armhf
+    The following NEW packages will be installed:
+      gcc-6-base:armhf libc6:armhf libgcc1:armhf libtinfo-dev:armhf
+      libtinfo5:armhf
+    0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+    Need to get 2,915 kB of archives.
+    After this operation, 9,603 kB of additional disk space will be used.
+    Do you want to continue? [Y/n] 
+    (以下略)
