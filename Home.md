@@ -39,8 +39,8 @@ SDカードのデバイスファイルはSL 7ではlsblk -Sコマンドでわか
 
 ddコマンドは
 
-    (SL)    sudo dd bs=4M if=2017-07-05-raspbian-jessie.img of=/dev/sdX    conv=fsync
-    (MacOS) sudo dd bs=1m if=2017-07-05-raspbian-jessie.img of=/dev/rdiskX conv=sync
+    (Linux) sudo dd bs=4M if=2017-09-07-raspbian-stretch.img of=/dev/sdX    conv=fsync
+    (MacOS) sudo dd bs=1m if=2017-09-07-raspbian-stretch.img of=/dev/rdiskX conv=sync
 
 のようにconv=のオプションを付けておく。
 
