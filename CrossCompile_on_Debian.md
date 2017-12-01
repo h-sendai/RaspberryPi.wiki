@@ -67,3 +67,28 @@ configure時にCCでコンパイラを指定、--host=arm-linux-gnueabihfでク�
     cd less-487
     CC=arm-linux-gnueabihf-gcc ./configure --host=arm-linux-gnueabihf
     make
+
+これで正常にコンパイルでき、raspberry piにコピーして動作することを確認した。
+
+## 例題: Emacsをconfigure; makeする
+
+もう少し大きなプログラムを試すということでEmacsを--without-xでconfigure
+してmakeしてみた。途中でコンパイルがとまる。
+
+      GEN      lisp.mk
+      GEN      globals.h
+    /bin/bash: ../lib-src/make-docfile: cannot execute binary file: Exec format error
+    Makefile:579: recipe for target 'gl-stamp' failed
+    make[1]: *** [gl-stamp] Error 126
+    make[1]: Leaving directory '/home/sendai/src/emacs-25.3/src'
+    Makefile:398: recipe for target 'src' failed
+    make: *** [src] Error 2
+
+lib-src/make-docfileは
+
+    lib-src/make-docfile: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV),
+    dynamically linked, interpreter /lib/ld-linux-armhf.so.3, for GNU/Linux 3.2.0,
+    BuildID[sha1]=e370a3805758caec9a66eefc35c979c80549263f, not stripped
+
+という具合にEmacsのmake中にarmバイナリとして生成されたものでx86_64上では
+動作しないものになってしまっている。
