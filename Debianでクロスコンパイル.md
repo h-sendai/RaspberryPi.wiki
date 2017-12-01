@@ -33,8 +33,9 @@ sample.c:
     libc.so.6 => /lib/arm-linux-gnueabihf/libc.so.6 (0x76dc6000)
     /lib/ld-linux-armhf.so.3 (0x76f41000)
 
+## Mutiarchのセット
 各種ライブラリのセットを便利にするために、
-https://wiki.debian.org/Multiarch/HOWTO に従ってMultiArchの設定をする。Raspbianはarmhf (hf: hard float)。
+https://wiki.debian.org/Multiarch/HOWTO に従ってMultiarchの設定をする。Raspbianはarmhf (hf: hard float)。
 
     sudo dpkg --add-architecture armhf
     sudo apt-get update
