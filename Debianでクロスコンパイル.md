@@ -59,3 +59,12 @@ libtinfoライブラリが必要なのでapt-get install libtinfo-dev:armhfで�
     After this operation, 9,603 kB of additional disk space will be used.
     Do you want to continue? [Y/n] 
     (以下略)
+
+configure時にCCでコンパイラを指定、--host=arm-linux-gnueabihfでクロスコンパイルであることを指定する:
+
+    tar xf less-487.tar.gz
+    cd less-487
+    CC=arm-linux-gnueabihf-gcc ./configure --host=arm-linux-gnueabihf
+    make
+
+
