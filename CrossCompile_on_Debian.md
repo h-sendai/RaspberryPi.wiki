@@ -92,3 +92,5 @@ lib-src/make-docfileは
 
 という具合にEmacsのmake中にarmバイナリとして生成されたものでx86_64上では
 動作しないものになってしまっている。
+
+同じような報告が https://lists.gnu.org/archive/html/bug-gnu-emacs/2013-01/msg00676.html にある。
