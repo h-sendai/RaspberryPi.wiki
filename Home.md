@@ -106,6 +106,12 @@ P6 Serial Enable/Disable shell and kernel messages on the serial connection
 のように接続。受信側ではcu, kermit, screenなどを使って115200 bpsで
 接続する。rootでログイン可能。
 
+    ピンアサイン
+    ボードの外側のピン USBコネクタがない側から  TTL-232R-3V3
+    3番目 (Ground) ---------------------------  黒
+    4番目 (TXD 0)  (3.3V) --------------------  オレンジ
+    5番目 (RXD 0)  (3.3V) --------------------  黄色
+
 ## クロスコンパイル入門
 
 ### コンパイラの準備
