@@ -97,6 +97,15 @@ noを選択する。
 
 あるいは/boot/cmdline.txtからsplash quietの2単語を取り除く。
 
+### シリアルからログインする
+
+raspi-configを起動して、5 Interface Options →
+P6 Serial Enable/Disable shell and kernel messages on the serial connection
+を選択し、Yesで有効化する。リブートが必要。
+<a href="wiki/images/raspi-serial-console.jpg">写真</a>
+のように接続。受信側ではcu, kermit, screenなどを使って115200 bpsで
+接続する。rootでログイン可能。
+
 ## クロスコンパイル入門
 
 ### コンパイラの準備
