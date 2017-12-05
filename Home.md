@@ -100,9 +100,21 @@ noを選択する。
 
 あるいは/boot/cmdline.txtからsplash quietの2単語を取り除く。
 
+### ホスト名の設定
+
+/etc/hostnameを編集する。
+
 ### タイムゾーンの設定
 
     timedatectl set-timezone Asia/Tokyo
+
+### IPv6を無効化
+
+IPv6を無効化するには/etc/sysctl.d/local.confファイルを作って
+
+    net.ipv6.conf.all.disable_ipv6 = 1
+
+と書き、リブートする。リブート後 ip aコマンドでみる。
 
 ### シリアルからログインする
 
