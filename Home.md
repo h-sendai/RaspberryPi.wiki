@@ -167,5 +167,10 @@ pathを設定したあと
     CC=arm-linux-gnueabihf-gcc ./configure --host=x86_64-redhat-linux
     make
 
+### Debian上でのクロスコンパイル
+
+ライブラリの準備などはDebian Multiarchの機能を使ったほうがべんりそうだ。
+[別ページ](CrossCompile_on_Debian.md)
+
 
 
