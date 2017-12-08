@@ -131,6 +131,13 @@ P6 Serial Enable/Disable shell and kernel messages on the serial connection
     4番目 (TXD 0)  (3.3V) --------------------  オレンジ
     5番目 (RXD 0)  (3.3V) --------------------  黄色
 
+### Swap 領域を増やす
+
+swap は/var/swap にファイルとして確保されている。デフォルトでは
+100MB確保されている。増やすには、/etc/dphys-swapfile の
+CONF_SWAPSIZE= のコメントアウトを外し、サイズを指定する。単位はMB。
+変更後リブートする。
+
 ## クロスコンパイル入門
 
 ### コンパイラの準備
