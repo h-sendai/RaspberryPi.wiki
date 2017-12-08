@@ -26,7 +26,7 @@ sample.c:
         return 0;
     }
 
-でmakeしたプログラムsampleをraspberry piにコピーして実行するとちゃんと表示される。lddでみると
+でmakeしたプログラムsampleをraspberry piにコピーして実行するとちゃんと表示される。Raspberry Pi上でlddでみると
 
     % ldd sample
     linux-vdso.so.1 (0x7ee92000)
@@ -40,6 +40,7 @@ https://wiki.debian.org/Multiarch/HOWTO に従ってMultiarchの設定をする�
 
     sudo dpkg --add-architecture armhf
     sudo apt-get update
+    まだやっていなければ sudo apt-get install gcc-arm-linux-gnueabihf
 
 ## 例題: less を configure; makeする
 
