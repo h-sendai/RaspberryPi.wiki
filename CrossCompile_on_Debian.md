@@ -62,11 +62,13 @@ libtinfoライブラリが必要なのでapt-get install libtinfo-dev:armhfで�
     Do you want to continue? [Y/n] 
     (以下略)
 
-configure時にCCでコンパイラを指定、--host=arm-linux-gnueabihfでクロスコンパイルであることを指定する:
+configure時に --host=arm-linux-gnueabihf オプションを付けることで
+クロスコンパイルであり、コンパイルドライバとして
+arm-linux-gnueabihf-gccを使う設定のMakefileができる。
 
     tar xf less-487.tar.gz
     cd less-487
-    CC=arm-linux-gnueabihf-gcc ./configure --host=arm-linux-gnueabihf
+    ./configure --host=arm-linux-gnueabihf
     make
 
 これで正常にコンパイルでき、raspberry piにコピーして動作することを確認した。
@@ -85,6 +87,8 @@ configure時にCCでコンパイラを指定、--host=arm-linux-gnueabihfでク�
     Makefile:398: recipe for target 'src' failed
     make: *** [src] Error 2
 
+makeの途中でできる lib-src/make-docfile をmake中に実行するように
+なっている。
 lib-src/make-docfileは
 
     lib-src/make-docfile: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV),

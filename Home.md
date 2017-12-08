@@ -171,8 +171,14 @@ https://www.raspberrypi.org/documentation/linux/kernel/building.md
 ./configure; make 物件の練習。まずは追加ライブラリが必要なさそうなgzip。
 pathを設定したあと
 
-    CC=arm-linux-gnueabihf-gcc ./configure --host=x86_64-redhat-linux
-    make
+    % ./configure --host=x86_64-redhat-linux
+    % make
+    (arm-linux-gnueabihf-gccがコンパイルドライバとして使われる)
+    % file gzip
+    gzip: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV),
+    dynamically linked, interpreter /lib/ld-linux-armhf.so.3,
+    for GNU/Linux 3.2.0,
+    BuildID[sha1]=7783a41594057b9b1098e411cd5b9b2926c1b857, not stripped
 
 ### Debian上でのクロスコンパイル
 
