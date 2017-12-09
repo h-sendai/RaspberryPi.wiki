@@ -152,17 +152,17 @@ https://www.raspberrypi.org/documentation/linux/kernel/building.md
 
 外部ライブラリが必要ないという意味で最初にやってみる。
 
-- kernelソースの取得
+kernelソースの取得
 
     git clone --depth=1 https://github.com/raspberrypi/linux
 
-- config作成
+config作成
 
     cd linux
     KERNEL=kernel7
     make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
 
-- コンパイル
+コンパイル
 
     make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage modules dtbs
 
