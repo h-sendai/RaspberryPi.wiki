@@ -91,22 +91,23 @@ dnsmasqを起動:
     リブート後に自動起動するには
     systemctl enable dnsmasq
 
-TFTPサーバー用コンテンツ。/var/tftpboot/123456 (123456はRaspberry Piの
+TFTPサーバー用コンテンツ。/var/tftpboot/12345678 (12345678はRaspberry Piの
 シリアル番号)とディレクトリを作って/boot以下のファイルをコピー。ただし
 bootcode.binはTFTPサーバールートディレクトリ直下に置く:
 
     /var/tftpboot/bootcode.bin
-                 /123456/COPYING.linux
-                        /LICENCE.broadcom
-                        /LICENSE.oracle
-                        /bcm2708-rpi-0-w.dtb
-                        :
-                        /cmdline.txt
-                        /overrays/README
-                                 /adau1977-adc.dtbo
-                        /start.elf
-                        :
-                        /vmlinuz
+                 /12345678/COPYING.linux
+                          /LICENCE.broadcom
+                          /LICENSE.oracle
+                          /bcm2708-rpi-0-w.dtb
+                          :
+                          /cmdline.txt
+                          /overrays/README
+                                   /adau1977-adc.dtbo
+                                   :
+                          /start.elf
+                          :
+                          /vmlinuz
 
 NFSサーバーの設定。サーバーのインストール:
 
@@ -128,9 +129,9 @@ kpartxを使うとマウント可能になる:
     umount /mnt
     kpartx -d /home/username/2017-11-29-raspbian-stretch-lite.img
 
-/var/tftpboot/123456/cmdline.txtの編集:
+/var/tftpboot/12345678/cmdline.txtの編集:
 
-    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/123456,vers=3 rw ip=dhcp rootwait elevator=deadline
+    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/12345678,vers=3 rw ip=dhcp rootwait elevator=deadline
 
 nfsroot=でvers=3を指定しておかないとNFSマウントできない。
 console=serial0,115200でシリアルコンソールにもメッセージがでるようにしておくと
