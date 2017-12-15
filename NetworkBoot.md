@@ -117,6 +117,12 @@ NFSサーバーの設定。サーバーのインストール:
 
     /home/nfs 192.168.10.0/24(rw,no_root_squash)
 
+nfsサーバーの起動は
+
+    systemctl start nfs-server
+    (自動起動するなら)
+    systemctl enable nfs-server
+
 /home/nfsの下にRaspberry Piのシリアル番号のディレクトリを作って
 Raspberry Piのルートパーティションを展開。SDカードからコピーするか
 イメージファイルをマウントしてコピーするかする。イメージファイルは
