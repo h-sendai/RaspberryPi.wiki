@@ -6,6 +6,9 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 - [Raspberry Pi 3でPXEネットワークブート](http://akkiesoft.hatenablog.jp/entry/20160806/1470411342)
 - [Raspberry Piで簡単にネットワークブートができるようになったよ、という話](https://qiita.com/ysugi/items/ee88eed56e0234028228)
 
+上の最後にあげたページでは「SDカードにbootcode.binというファイルをおくだけで」と書かれているが
+なぜかSDカードなしでもブートできました。書かれた当時と状況が変わっているのかもしれません。
+
 ## 動作
 
 - PXE、tftpでブートファイルシステムを取得
