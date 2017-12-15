@@ -18,17 +18,18 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 
 Raspyberry Piのシリアル番号。わからなくてもOKだが複数の
 Raspberry PiをネットワークブートするときにはNFSで供給される
-ルートファイルシステムをわけておいたほうがよいかと思う。
+ルートファイルシステムをわけておいたほうがよいかと思う
 (sshホストキーは各Raspberry Piで別のものにする必要が
-あるから/etcの共有は難しいかもしれないので)
-(下6桁はRaspberry Pi EthernetのMACアドレスベンダー部分の
-ようだ)。
+あるが、これがルートファイルシステムにあるから)。
 
 /proc/cpuinfoのSerialの欄を
 見ると書いてある。
 
     % grep Serial /proc/cpuinfo
     Serial      : 0000000012345678
+
+(下6桁はRaspberry Pi EthernetのMACアドレスベンダー部と同一
+ようだ)。
 
 ## Raspberry Pi 3の準備
 
