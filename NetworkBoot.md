@@ -33,21 +33,22 @@ Raspberry PiをネットワークブートするときにはNFSで供給され�
 
 ## Raspberry Pi 3の準備
 
-USBブートモードを有効にする(Raspberry PiのEthernetはUSB接続に
-なっている)。
+デフォルトでは
+USBブートモードが無効になっているので有効にする。
 
-普通にSDカードから起動できるようにしておく。
+RaspbianなどをSDカードに書いてSDカードから起動できるようにしておく。
 /boot/config.txtの最後に
 
     program_usb_boot_mode=1
 
-を追加。再起動後
+を追加し再起動する。再起動後
 
     % sudo vcgencmd otp_dump | grep 17:
     17:3020000a
 
-となればよい。一度やればOKなのでconfig.txtに追加した行は削除しておく。
-この状態でSDカードがささっていれば普通にSDカードからブートする。
+となればUSBブートモードが有効になっている。
+一度やればOKなのでconfig.txtに追加した行は削除しておく。
+この状態でSDカードがささっていればSDカードからブートする。
 
 Raspberry Pi側の準備はこれで終了。停止させてSDカードを抜いておく。
 
@@ -56,19 +57,38 @@ Raspberry Pi側の準備はこれで終了。停止させてSDカードを抜い
 dnsmasqでPXE、tftpサーバーを構築する。dnsmasqはDNS, DHCP, TFTP
 を提供する。
 
-Scinentific Linux 7, CentOS 7ではlibvirtdが動いていると自動的に
-dnsmasqが起動している。libvirtd用とは違う設定で動かす(かもしれない)
-ので今回は [Arch Liniux](http://www.archlinux.org/) をサーバーとした。
+Scinentific Linux 6, 7ではlibvirtdが動いている場合がある。
+libvirtdが起動していると自動的にlibvirtd用にdnsmasqが起動する。
+libvirtd用dnsmasqの設定は今回利用する設定するとは違うものに
+なっているのでlibvirtdを起動しないようにセットする必要が
+ある。
 
-    pacman -S dnsmasq
+    (SL 7) systemctl stop libvirtd
+           systemctl disable libvirtd
+           リブート
+    (SL 6) service libvirtd stop
+           chkconfig libvirtd off
+           リブート
 
-設定ファイルは/etc/dnsmasq.conf。下のように書く:
+設定ファイルは/etc/dnsmasq.conf。設定ファイルはSL6、7とで
+pxe-serviceの行が違っている
 
+    # SL 7
     port=0
     bogus-priv
     interface=enp2s0
     dhcp-range=192.168.10.50,192.168.10.150,255.255.255.0,12h
     pxe-service=0,"Raspberry Pi Boot"
+    enable-tftp
+    tftp-root=/var/tftpboot
+    log-dhcp
+
+    # SL 6
+    port=0
+    bogus-priv
+    interface=enp2s0
+    dhcp-range=192.168.10.50,192.168.10.150,255.255.255.0,12h
+    pxe-service=0,"Raspberry Pi Boot",dummy
     enable-tftp
     tftp-root=/var/tftpboot
     log-dhcp
@@ -81,15 +101,24 @@ dnsmasqが起動している。libvirtd用とは違う設定で動かす(かも�
 - dhcp-rangeは [チュートリアル](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/net_tutorial.md)
 では最後にproxyを付けているが、これを付けていると他にDHCPサーバーが必要
 なようなのではずした。12hは有効期限12時間。
+- pxe-serviceの行はSL 6に付属のdnsmasqでは3個のパラメータを指定するように
+なっているが、SL 7に付属のものは2個指定すればよいように変更されている。
+SL 6と7とで違うのはこの行だけ。
 - enable-tftpでtftpを動作させる。
 - tftp-rootでtftpのルートディレクトリを指定。
 - log-dhcpでdhcpのログをとる。ログはsudo journalctlで読める。
 
 dnsmasqを起動:
 
+    (SL 7)
     systemctl start dnsmasq
     リブート後に自動起動するには
     systemctl enable dnsmasq
+
+    (SL 6)
+    service dnsmasq start
+    リブート後に自動起動するには
+    chkconfig dnsmasq on
 
 TFTPサーバー用コンテンツ。/var/tftpboot/12345678 (12345678はRaspberry Piの
 シリアル番号)とディレクトリを作って/boot以下のファイルをコピー。ただし
@@ -111,7 +140,7 @@ bootcode.binはTFTPサーバールートディレクトリ直下に置く:
 
 NFSサーバーの設定。サーバーのインストール:
 
-    pacman -S nfs-utils
+    yum install nfs-utils
 
 設定ファイルは/etc/exports:
 
@@ -119,9 +148,15 @@ NFSサーバーの設定。サーバーのインストール:
 
 nfsサーバーの起動は
 
+    (SL 7)
     systemctl start nfs-server
     (自動起動するなら)
     systemctl enable nfs-server
+
+    (SL 6)
+    service start nfs
+    (自動起動するなら)
+    chkconfig nfs on
 
 /home/nfsの下にRaspberry Piのシリアル番号のディレクトリを作って
 Raspberry Piのルートパーティションを展開。SDカードからコピーするか
@@ -137,7 +172,7 @@ kpartxを使うとマウント可能になる:
 
 /var/tftpboot/12345678/cmdline.txtの編集:
 
-    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/12345678,vers=3 rw ip=dhcp rootwait elevator=deadline
+    console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/12345678,vers=3 rw ip=dhcp rootwait elevator=deadline
 
 nfsroot=でvers=3を指定しておかないとNFSマウントできない。
 console=serial0,115200でシリアルコンソールにもメッセージがでるようにしておくと
