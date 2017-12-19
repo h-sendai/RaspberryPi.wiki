@@ -197,3 +197,14 @@ tcpdumpするなりしてパケットがきているかどうか見るなどす�
 RasPi 3 - CentreCOM GS 908TPL - CentreCOM GS 908XL V2 - Server だとOK。
 SDカードからRaspbianを起動させるGS908XL V2と普通につながる。ネットワークブートのときだけ
 最初のパケットが出ない。理由は不明。
+
+## 組織内DHCPサーバーがすでにある場合
+
+IPアドレス、ネットマスクなどを割り当ててくれるDHCPがすでにあるLAN内でも
+dnsmasq.confの
+
+    dhcp-range=192.168.10.255,proxy
+
+とすると、IPアドレス、ネットマスクなどは既存のDHCPから供給、ブートファイルを
+もってくるtftpサーバーの情報はdnsmasqが動いている計算機から供給するということが
+できるようです。
