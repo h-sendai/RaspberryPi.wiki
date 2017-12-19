@@ -158,8 +158,13 @@ nfsサーバーの起動は
     (自動起動するなら)
     chkconfig nfs on
 
-/home/nfsの下にRaspberry Piのシリアル番号のディレクトリを作って
-Raspberry Piのルートパーティションを展開。SDカードからコピーするか
+/home/nfsの下にRaspberry Piのシリアル番号のディレクトリを作る。
+シリアル番号が12345678だったら
+
+    mkdir /home/nfs/12345678
+
+ここにRaspberry Piのルートパーティションをコピーする。
+SDカードからコピーするか
 イメージファイルをマウントしてコピーするかする。イメージファイルは
 kpartxを使うとマウント可能になる:
 
@@ -169,6 +174,11 @@ kpartxを使うとマウント可能になる:
     コピーし終わったら
     umount /mnt
     kpartx -d /home/username/2017-11-29-raspbian-stretch-lite.img
+
+fstab (上の例だと/home/nfs/12345678/etc/fstab)を下のようにprocから
+始まる行のみにする。
+
+    proc  /proc proc  defaults  0  0
 
 /var/tftpboot/12345678/cmdline.txtの編集:
 
