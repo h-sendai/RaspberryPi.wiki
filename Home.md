@@ -108,6 +108,15 @@ noを選択する。
 
     timedatectl set-timezone Asia/Tokyo
 
+### NTPの設定
+
+ntpパッケージは入っていないが、かわりにsystemd-timesyncdを使ってsntpで時刻同期が可能。
+ntpサーバーは/etc/systemd/timesyncd.confで設定する。
+
+    [Time]
+    NTP=192.168.1.254
+    FallbackNTP=0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.debian.pool.ntp.org
+
 ### IPv6を無効化
 
 IPv6を無効化するには/etc/sysctl.d/local.confファイルを作って
