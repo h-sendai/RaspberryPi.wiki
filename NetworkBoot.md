@@ -6,8 +6,12 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 - [Raspberry Pi 3でPXEネットワークブート](http://akkiesoft.hatenablog.jp/entry/20160806/1470411342)
 - [Raspberry Piで簡単にネットワークブートができるようになったよ、という話](https://qiita.com/ysugi/items/ee88eed56e0234028228)
 
-上の最後にあげたページでは「SDカードにbootcode.binというファイルをおくだけで」と書かれているが
-なぜかSDカードなしでもブートできました。書かれた当時と状況が変わっているのかもしれません。
+Raspberry Pi 3では、SDカードなしでネットワークブートすることが可能です。
+Raspberry Pi 2ではSDカードなしのネットワークブートはできないようです。
+上の最後にあげたページにあるように
+SDカードにFAT32領域を作成し、そこに
+SDカードにbootcode.binというファイルをおくだけで
+ネットワークブートすることができます。
 
 ## 動作
 
@@ -50,7 +54,11 @@ RaspbianなどをSDカードに書いてSDカードから起動できるよう�
 一度やればOKなのでconfig.txtに追加した行は削除しておく。
 この状態でSDカードがささっていればSDカードからブートする。
 
-Raspberry Pi側の準備はこれで終了。停止させてSDカードを抜いておく。
+Raspberry Pi 3側の準備はこれで終了。停止させてSDカードを抜いておく。
+
+Raspberry Pi 2ではconfig.txtの書き換えを行ってリブートしても
+vcgencmd opt_dumpで上のように 3020000aに変わることはありませんので
+この作業は必要ありません。
 
 ## PXEサーバー、tftpサーバー、NFSサーバーの準備
 
