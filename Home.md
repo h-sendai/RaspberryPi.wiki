@@ -53,6 +53,14 @@ ddコマンドは
     mount /dev/sde1 /mnt
     touch /mnt/ssh
 
+初回起動時に自動でファイルシステムが拡張されるが、拡張されないようにするには
+ddでイメージを書いたあと /boot パーティションをマウントし、cmdline.txt:
+
+    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=PARTUUID=a8fe70f4-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet init=/usr/lib/raspi-config/init_resize.sh
+
+から init=/usr/lib/raspi-config/init_resize.sh を削除しておく。
+(https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand-filesystem-during-first-boot
+
 ### 起動
 
 配布イメージを書いたらRaspberry Piにつけて起動する。初回起動時には、自動でSDカード上の
