@@ -171,6 +171,12 @@ swap は/var/swap にファイルとして確保されている。デフォル�
 CONF_SWAPSIZE= のコメントアウトを外し、サイズを指定する。単位はMB。
 変更後リブートする。
 
+### カーネルコンパイル時に使われたconfigの取得
+
+    sudo modprobe configs
+
+とすると/proc/config.gzが出現する。
+
 ## クロスコンパイル入門
 
 ### コンパイラの準備
