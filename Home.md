@@ -137,10 +137,12 @@ ntpサーバーは/etc/systemd/timesyncd.confで設定する。
 ### ソフトウェアパッケージのアップデート
 
 apt-getコマンドを使ってソフトウェアのアップデートを行う。
+間にProxyが入るときはhttp_proxy環境変数を設定しておく。
+
+    % export http_proxy='http://proxy.server:80/'
 
     % sudo apt-get update
     % sudo apt-get upgrade
-
 
 ### デスクトップで起動するのをやめる、piユーザーの自動ログインをやめる
 
