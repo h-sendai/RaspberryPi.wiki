@@ -90,13 +90,49 @@ sshdを起動するように設定するには、モニター、キーボード�
 できるようになっている)。日本語キーボード、US英語キーボードだとキーアサインが
 違うので設定しなおす。設定しなおすにはraspi-configコマンドを起動してlocalisation
 からキーボードの設定を選ぶ。
+4. Localisation Options → I3 Change Keyboard Layout → Generic 105-key (Intl) PC
+→ Other → English (US) → English (US) → The Default for the keyboard layout
+→ No composite key
+リブートは必要ない。
 
-### locale
+### locale、timezoneのセット
 
 デフォルトではen_GB.UTF-8だけが定義されている。
 raspi-configコマンドで 4. Localisation Options -> I1 Change Localeで
 en_US.UTF-8, ja_JP.UTF-8 も追加しておく。デフォルトを変更する
 ダイアログがでるので適当によいものを選択する。C.UTF-8というのが一番無難か?
+リブート後に有効化される。
+
+タイムゾーンはraspi-configの 4. Localisation Options → I2 Change Timezone
+→ Asia → Tokyo で日本時間にセットされる。リブートなしで有効になる。
+
+### ユーザー登録、piユーザーの無効化
+
+新規ユーザーを登録。sudoグループに追加しておくとsudoでroot権限がとれる。
+
+    groupadd -g 5001 usergroup
+    useradd -u 5001 -g 5001 -s /bin/bash -m -G sudo username
+    passwd username
+
+必要ならrootパスワードを付ける:
+
+    passwd root
+
+piユーザーを無効化する:
+
+    usermod -L pi
+
+これで/etc/shadowのパスワードハッシュの先頭に "!" が入って無効化される。
+再び有効化するにはusermod -U pi。
+
+### NTPの設定
+
+ntpパッケージは入っていないが、かわりにsystemd-timesyncdを使ってsntpで時刻同期が可能。
+ntpサーバーは/etc/systemd/timesyncd.confで設定する。
+
+    [Time]
+    NTP=192.168.1.254
+    FallbackNTP=0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.debian.pool.ntp.org
 
 ### ソフトウェアパッケージのアップデート
 
@@ -130,16 +166,9 @@ noを選択する。
 
 ### タイムゾーンの設定
 
+raspi-configで設定するほかtimedatectlでも設定できる。
+
     timedatectl set-timezone Asia/Tokyo
-
-### NTPの設定
-
-ntpパッケージは入っていないが、かわりにsystemd-timesyncdを使ってsntpで時刻同期が可能。
-ntpサーバーは/etc/systemd/timesyncd.confで設定する。
-
-    [Time]
-    NTP=192.168.1.254
-    FallbackNTP=0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.debian.pool.ntp.org
 
 ### IPv6を無効化
 
