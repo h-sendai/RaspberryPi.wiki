@@ -125,6 +125,17 @@ piユーザーを無効化する:
 これで/etc/shadowのパスワードハッシュの先頭に "!" が入って無効化される。
 再び有効化するにはusermod -U pi。
 
+### static IPアドレス
+
+static IPアドレスを付ける場合は/etc/dhcpcd.confを編集する。
+デフォルトルーター無し、dns lookup無しなら下のように2行有効にすればよい。
+
+    interface eth0
+    static ip_address=192.168.0.20/24
+    #static ip6_address=fd51:42f8:caae:d92e::ff/64
+    #static routers=192.168.0.1
+    #static domain_name_servers=192.168.0.1 8.8.8.8 fd51:42f8:caae:d92e::1
+
 ### NTPの設定
 
 ntpパッケージは入っていないが、かわりにsystemd-timesyncdを使ってsntpで時刻同期が可能。
