@@ -155,6 +155,18 @@ apt-getコマンドを使ってソフトウェアのアップデートを行う�
     % sudo apt-get update
     % sudo apt-get upgrade
 
+ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpdパッケージ
+が入っていれば、設定するだけで使える状態になっている。設定はたとえば
+/etc/httpd/conf.d/proxy.confに以下のように書いてsystemctl restart httpdする。
+
+    ProxyRequests On
+    ProxyVia On
+    <Proxy *>
+        Order deny,allow
+        Deny from all
+	Allow from 192.168.10
+    </Proxy>
+
 ### デスクトップで起動するのをやめる、piユーザーの自動ログインをやめる
 
 raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちから
