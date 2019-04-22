@@ -1,1 +1,4 @@
 # DAQ-Middlewareのセットアップ
+
+RaspbianでDAQ-Middlewareをセットアップする方法について書いておきます。
+Raspbian LiteでGUI無しでRaspbianをセットアップしたところからの話です。
