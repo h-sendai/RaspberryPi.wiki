@@ -164,7 +164,7 @@ ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpd�
     <Proxy *>
         Order deny,allow
         Deny from all
-	Allow from 192.168.10
+        Allow from 192.168.10
     </Proxy>
 
 ### デスクトップで起動するのをやめる、piユーザーの自動ログインをやめる
