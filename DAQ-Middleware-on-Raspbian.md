@@ -25,3 +25,11 @@ Raspbian LiteでGUI無しでRaspbianをセットアップしたところから�
     apt-get install libxml2-utils
     apt-get install libxml2-dev
     apt-get install xinetd
+
+インストール終了後、
+
+    systemctl stop omniorb-nameserver
+    systemctl disable omniorb-nameserver
+
+としてomniorb nameserverの自動起動を停止させておきます(停止させておかないと
+run.pyでDAQシステムの起動に失敗します)。
