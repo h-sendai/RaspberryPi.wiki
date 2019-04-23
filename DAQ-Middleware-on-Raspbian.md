@@ -6,7 +6,8 @@ Raspbian LiteでGUI無しでRaspbianをセットアップしたところから�
 # パッケージのインストール
 
 以下のパッケージをインストールしておきます。環境の準備具合によっては
-すでに入っている場合もあります。
+すでに入っている場合もあります(すでにインストールされている状態で
+apt-get installしても問題は生じません)。
 
     apt-get install rpm2cpio
     apt-get install build-essential
@@ -33,3 +34,9 @@ Raspbian LiteでGUI無しでRaspbianをセットアップしたところから�
 
 としてomniorb nameserverの自動起動を停止させておきます(停止させておかないと
 run.pyでDAQシステムの起動に失敗します)。
+
+# OpenRTM-aistのインストール
+
+[OpenRTM-aistのSRPM](http://daqmw.kek.jp/rpm/el7/SRPMS/OpenRTM-aist-1.0.0-8.r1971.el7.src.rpm)
+を取得し、rpm2cpioでファイルを取り出します。
+
