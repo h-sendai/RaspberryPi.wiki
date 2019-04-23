@@ -40,3 +40,55 @@ run.pyでDAQシステムの起動に失敗します)。
 [OpenRTM-aistのSRPM](http://daqmw.kek.jp/rpm/el7/SRPMS/OpenRTM-aist-1.0.0-8.r1971.el7.src.rpm)
 を取得し、rpm2cpioでファイルを取り出します。
 
+    rpm2cpio OpenRTM-aist-1.0.0-8.r1971.el7.src.rpm | cpio -id
+
+これで以下のファイルが出てきます。
+
+    OpenRTM-aist-r1971.tar.gz
+    OpenRTM-aist-r1971-InPort.h.patch
+    OpenRTM-aist-r1971-Makefile.am.patch
+    OpenRTM-aist-r1971-RingBuffer.h.patch
+    OpenRTM-aist-r1971-Routing.cpp.patch
+    OpenRTM-aist-r1971-SimpleService-Makefile.am.patch
+    OpenRTM-aist-r1971-coil-posix-Condition.h.patch
+    OpenRTM-aist.spec
+
+tarコマンドでOpenRTM-aist-r1971.tar.gzを展開し、*.patchファイルの
+パッチを当てます:
+
+    tar xf OpenRTM-aist-r1971.tar.gz
+    for i in *.patch; do
+    patch -p0 < $i
+    done
+
+sh build/autogen、configureを実行しmake; make installをします:
+
+    cd OpenRTM-aist-r1971
+    sh build/autogen
+    ./configure --prefix=/usr 
+    make
+    sudo make install
+
+# DAQ-Middlewareのインストール
+
+[DAQ-Middleware 1.4.3のソース](http://daqmw.kek.jp/src/DAQ-Middleware-1.4.3.tar.gz)
+を取得し、tarコマンドで展開します:
+
+    tar xf DAQ-Middleware-1.4.3.tar.gz
+
+RaspbianのgccはScientific Linux/CentOSのgccより新しいので1ヶ所コンパイルできない
+ところがありますので
+[パッチ](daqmw-1.4.3.raspi.patch)
+を当てます。このパッチの内容は高橋智則さんに教えていただきました。
+このパッチではついでにDAQ-Middleware-1.4.3/www/ディレクトリ内のファイルを
+インストールしないようにしています。
+
+    cd DAQ-Middleware-1.4.3
+    patch -p1 < /path/to/daqmw-1.4.3.raspi.patch
+
+続けてmake; make installを実行します。
+
+    make
+    sudo make install
+
+以上でDAQ-Middlewareのインストールは完了です。
