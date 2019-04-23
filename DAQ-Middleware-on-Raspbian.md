@@ -58,8 +58,9 @@ tarコマンドでOpenRTM-aist-r1971.tar.gzを展開し、*.patchファイルの
 
     tar xf OpenRTM-aist-r1971.tar.gz
     for i in *.patch; do
-    patch -p0 < $i
-    done
+    > patch -p0 < $i
+    > done
+    (3行目、4行目の">"は for に対する2次プロンプト)
 
 sh build/autogen、configureを実行しmake; make installをします:
 
