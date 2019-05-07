@@ -1,14 +1,13 @@
 # ISC DHCPD、その他を使ってネットワークブート
 
-[NetworkBoot] ではdnsmasqのdhcp, tftpの機能を使ったが、ISC DHCPD、
+[[NetworkBoot|NetworkBoot]] ではdnsmasqのdhcp, tftpの機能を使ったが、ISC DHCPD、
 tftp-serverパッケージのtftpdを使ってネットワークブートすることも
 可能である。すでにdhcpdとしてISC dhcpdを使っているところでは
 設定を共通化できるので便利かもしれない。
 
 参考ページ
 
-[HOWTO: configuring network booting using isc-dhcp-server options]
-(https://www.raspberrypi.org/forums/viewtopic.php?t=209247)
+[HOWTO: configuring network booting using isc-dhcp-server options](https://www.raspberrypi.org/forums/viewtopic.php?t=209247)
 
 # 利用Raspberry Pi
 
