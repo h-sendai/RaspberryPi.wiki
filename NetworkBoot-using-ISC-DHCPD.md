@@ -58,7 +58,7 @@ diskless00はPCのdiskless client、hsrp05-exp0がRaspberry Pi 3+。
 
 option tftp-server-name "192.168.10.204"; が必要なようだ。
 
-# /var/lib/tftpへファイルを配置
+# /var/lib/tftpboot へファイルを配置
 
 tftp-serverのtftpdを使ったので/var/lib/tftpboot/ 以下がtftpdのrootディレクトリ
 になる。
