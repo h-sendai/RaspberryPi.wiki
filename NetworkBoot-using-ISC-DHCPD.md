@@ -131,3 +131,35 @@ RPi 3 Type Bのfirmwareは、
     version 2e98b31d18547962e564bdf88e57b3df7085c29b (clean) (release) (start)
 
 になった。これはネットワークブートできたRPi 3 Type B+と同じバージョンだ。
+
+上のページ: [HOWTO: configuring network booting using isc-dhcp-server options](https://www.raspberrypi.org/forums/viewtopic.php?t=209247)
+にあるdhcpd.confでやってみるとブートした。が、ちょっと変更して
+
+    host hsrp03-exp0 {    # Pi3B
+        hardware ethernet b8:27:eb:5a:5a:bf;
+        fixed-address 192.168.10.207; # これを追加
+        option host-name "hsrp03-exp0";
+    }
+
+fixed-addressを追加すると
+
+    IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request [|bootp]
+    IP 192.168.10.204.67 > 192.168.10.206.68: BOOTP/DHCP, Reply, length 300
+
+で止まってしまってtftpでファイルをとりにこない。
+tcpdumpで、fixed-addressを付けるときと付けないときとで送られるdhcp option
+を見ても違いはない。
+fixed-addressを付けないときはDHCP OFFERのまえにサーバーから192.168.10.206に
+pingが送られている。
+ということで、ためしに上のBOOTP/DHCP replyで止まっているところでpingを送って
+みたらtftpでファイル取得を始め、ネットワークブートができるようになった。
+
+dhcpd.confの設定をType B+と同様に戻して、BOOTP/DHCP replyのところで止まっている
+状態で、同じネットワークスイッチにつながっているマシンであらぬ方向にpingを
+流したらtftpでファイル取得を開始するようになった。
+
+ということで、dhcpd.confの設定はType B+と同様でよく、BOOTP/DHCP replyが
+届いていないか、ほかのへんな状態になっているのではないか?
+
+使用していたスイッチはCentreCOMのGS908TPLだがBuffaloのものに変えたら
+サーバー側にBOOTP/DHCP Requestすら到達しなくなってしまった。
