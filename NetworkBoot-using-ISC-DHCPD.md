@@ -92,3 +92,42 @@ NFSは、dnsmasqを使う場合と同じ。
 
 SDカードからファイル群をとってきたときには/etc/fstabからSDカードの
 行を消す(あるいはコメントアウト)しておく。
+
+# Raspberry Pi 3 Type Bがブートできない
+
+RPi 3 Type B+ (プラスがあるもの)は上記設定でネットワークブートできたのだが
+プラスがつかないRPi 3 Type Bは上記設定ではブートできない。
+
+上の参考ページに
+
+    option vendor-encapsulated-options "Raspberry Pi Boot";
+
+というのがあるのでやってみたが、
+
+    option vendor-encapsulated-options "Raspberry Pi Boot   "
+    (3個余計にスペースがある)
+    option vendor-encapsulated-options 6:1:3:a:4:0:50:58:45:9:14:0:0:11:52:61:73:70:62:65:72:72:79:20:50:69:20:42:6f:6f:74:ff;
+
+も試してみたが動かない。
+
+tcpdumpで見るとサーバーのdhcpがreplyしたあとtftpでファイルをとりにきていない。
+
+    IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request [|bootp]
+    IP 192.168.10.204.67 > 192.168.10.206.68: BOOTP/DHCP, Reply, length 300
+    (これ以降RPiからパケットがでてこない)
+
+RPi 3 Type Bのfirmwareは、
+
+    # vcgencmd version
+    Feb 12 2019 19:42:42
+    Copyright (c) 2012 Broadcom
+    version 8eff5e4023657a8b3b59e1f90dc966f62d74908c (clean) (release) (start)
+
+だったのをSDカードからブートし、apt-get update; apt-get upgradeで
+
+    # vcgencmd version
+    Mar 27 2019 15:45:53
+    Copyright (c) 2012 Broadcom
+    version 2e98b31d18547962e564bdf88e57b3df7085c29b (clean) (release) (start)
+
+になった。これはネットワークブートできたRPi 3 Type B+と同じバージョンだ。
