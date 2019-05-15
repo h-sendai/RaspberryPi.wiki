@@ -1,4 +1,4 @@
-# ISC DHCPD、その他を使ってネットワークブート
+## ISC DHCPD、その他を使ってネットワークブート
 
 [[NetworkBoot|NetworkBoot]] ではdnsmasqのdhcp, tftpの機能を使ったが、
 
