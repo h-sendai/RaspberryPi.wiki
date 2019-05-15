@@ -192,7 +192,7 @@ DHCP OFFERのパケットはPC側から送られているまでは進行して�
 
 なおCentreCOM GS908TPLV2の場合、DHCP OFFERのあと、pingで(指定するIPアドレスは
 ネットワークブートに使うIPアドレスのどれでもよい)パケットを1回流すと
-tftpでのファイル取得が開始されるようになった。
+tftpでのファイル取得が開始され、正常にネットワークブートできた。
 
 上記dhcpd.confではfixed addressを指定した。
 fixed addressを指定しないとrangeで指定したIPアドレスが動的に割り当てられるように
