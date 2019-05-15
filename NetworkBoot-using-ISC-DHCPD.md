@@ -185,9 +185,10 @@ SDカードからファイル群をとってきたときには/etc/fstabからSD
 - CentreCOM GS908TPLV2を介した場合は、PCサーバー側でtcpdumpで観察すると、
 1. DHCP DISCOVERのパケットは到着している、
 2. DHCP OFFERのパケットはPC側から送られているまでは進行しているが、tftpでファイルを取りには
-こない状態で動作が停止していた。
-- Buffalo LSW5-GT-8NS/BKを介した場合はRPi側からDHCP DISCOVERのパケットがでていない状態で
-停止していた。
+こない状態で動作が停止していた。ネットワークスイッチのLEDは正常に点灯していた。
+- Buffalo LSW5-GT-8NS/BKを介した場合はサーバーPC側でみて、RPi側からDHCP DISCOVERの
+パケットが観測されなかった。当然ネットワークブートはできていない。
+ネットワークスイッチのLEDは正常に点灯していた。
 
 なおCentreCOM GS908TPLV2の場合、DHCP OFFERのあと、pingで(指定するIPアドレスは
 ネットワークブートに使うIPアドレスのどれでもよい)パケットを1回流すと
