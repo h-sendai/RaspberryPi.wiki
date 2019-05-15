@@ -224,9 +224,13 @@ range指定してもネットワークブートはできなかった。
 dhcpd.confの設定問題ではなさそうだ。
 
 [[NetworkBoot|NetworkBoot]] ではプラスなしのRPi 3 Model Bを使い、
-ISC-dhcpd、tftp-serverではなくdnsmasqを使ったのだが、
-rangeでIPアドレスをふる設定で行った。fixed addressを指定すると
-ブートできなかったのかもしれない。
+ISC-dhcpd、tftp-serverではなくdnsmasqを使った。
+dnsmasqを使って、dhcp-hostを使い固定IPアドレスをふる方法でも
+ネットワークブートすることを確認した。
+ISC-dhcpdのときとでoptionが違っているようだがそれが効いているのか?
+不明。
+使用機材はCentreCOM GS908TPLV2。buffaloのものはそもそもDHCP DISCOVERが
+PCサーバーに到着していないのでdnsmasqでもブートしない。
 
 Raspberry Pi 3 Model Bはイーサネットは100Mbps、Model B+は1Gbpsに
 なっているのでハードウェア的に違いがある。Model B+ではネットワークブート
