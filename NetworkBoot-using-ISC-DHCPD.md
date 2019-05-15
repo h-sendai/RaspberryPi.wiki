@@ -218,3 +218,8 @@ range指定してもネットワークブートはできなかった。
 
 も試してみたが動かない。そもそもケーブル直結でネットワークブートできているので
 dhcpd.confの設定問題ではなさそうだ。
+
+[[NetworkBoot||NetworkBoot]] ではプラスなしのRPi 3 Model Bを使い、
+ISC-dhcpd、tftp-serverではなくdnsmasqを使ったのだが、
+rangeでIPアドレスをふる設定で行った。fixed addressを指定すると
+ブートできなかったのかもしれない。
