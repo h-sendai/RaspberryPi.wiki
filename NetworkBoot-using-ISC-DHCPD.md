@@ -89,7 +89,7 @@ MACアドレスを利用して固定IPアドレスを割り当てる設定にし
 PCでCentOSをネットワークブートするときに比べると、
 option tftp-server-name "192.168.10.204"; が必要なようだ。
 
-# /var/lib/tftpboot へファイルを配置
+## /var/lib/tftpboot へファイルを配置
 
 tftp-serverのtftpdを使ったので/var/lib/tftpboot/ 以下がtftpdのrootディレクトリ
 になる。
@@ -183,8 +183,8 @@ SDカードからファイル群をとってきたときには/etc/fstabからSD
 調べてみると、途中のネットワークスイッチが変わると動作も変わり、
 - ネットワークスイッチを介せず、LANケーブルをPCとRPiで直結するとネットワークブートできた。
 - CentreCOM GS908TPLV2を介した場合は、PCサーバー側でtcpdumpで観察すると、
-1. DHCP DISCOVERのパケットは到着している、
-2. DHCP OFFERのパケットはPC側から送られているまでは進行しているが、tftpでファイルを取りには
+DHCP DISCOVERのパケットは到着している、
+DHCP OFFERのパケットはPC側から送られているまでは進行しているが、tftpでファイルを取りには
 こない状態で動作が停止していた。ネットワークスイッチのLEDは正常に点灯していた。
 - Buffalo LSW5-GT-8NS/BKを介した場合はサーバーPC側でみて、RPi側からDHCP DISCOVERの
 パケットが観測されなかった。当然ネットワークブートはできていない。
