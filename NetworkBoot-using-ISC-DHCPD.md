@@ -205,6 +205,8 @@ dhcpd.confの設定が動的にIPアドレスを割り当てるときにはネ�
 - ![fixed addressを指定しない場合のdhcp部分パケットキャプチャ](images/raspi-networkboot-ok.png)
 - ![fixed addressを指定した場合のdhcp部分パケットキャプチャ](images/raspi-networkboot-ng.png)
 
+<a href="wiki/images/raspi-networkboot-ng.png">fixed addressを指定した場合のdhcp部分パケットキャプチャ</a>
+
 BuffaloのスイッチはそもそもDHCP DISCOVERがPCサーバーに到着していないので
 range指定してもネットワークブートはできなかった。
 
