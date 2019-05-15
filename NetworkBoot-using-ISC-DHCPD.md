@@ -223,3 +223,11 @@ dhcpd.confの設定問題ではなさそうだ。
 ISC-dhcpd、tftp-serverではなくdnsmasqを使ったのだが、
 rangeでIPアドレスをふる設定で行った。fixed addressを指定すると
 ブートできなかったのかもしれない。
+
+Raspberry Pi 3 Model Bはイーサネットは100Mbps、Model B+は1Gbpsに
+なっているのでハードウェア的に違いがある。Model B+ではネットワークブート
+できるが、Model Bではできないことがあるというのはそのあたりが
+関連しているのか?
+
+(註) Model B+で1Gbpsになったといっても、その上流はUSB 2なので
+実際には200Mbpsくらいしか出ない。
