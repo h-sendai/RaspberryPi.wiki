@@ -199,8 +199,13 @@ fixed addressを指定しないとrangeで指定したIPアドレスが動的に
 なる。ISC dhcpdは動的に割り当てる場合は、DHCP DISCOVERパケットがやってくると、
 割り当てようとしているIPアドレスが使われていないか、pingを使い検査する
 (1秒以内に返答がないと使われていないと判断する)。検査後DHCP OFFERパケットを
-投げる。このpingが聞いているのかCentreCOMのスイッチでも
+投げる。このpingが有効に働いているのかCentreCOMのスイッチでも
 dhcpd.confの設定が動的にIPアドレスを割り当てるときにはネットワークブートできた。
+- <a href="wiki/images/raspi-networkboot-ok.png">fixed addressを指定しない
+場合のdhcp部分パケットキャプチャ</a>
+- <a href="wiki/images/raspi-networkboot-ng.png">fixed addressを指定した
+場合のdhcp部分パケットキャプチャ</a>
+
 BuffaloのスイッチはそもそもDHCP DISCOVERがPCサーバーに到着していないので
 range指定してもネットワークブートはできなかった。
 
