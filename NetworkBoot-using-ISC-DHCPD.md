@@ -1,15 +1,44 @@
 # ISC DHCPD、その他を使ってネットワークブート
 
-[[NetworkBoot|NetworkBoot]] ではdnsmasqのdhcp, tftpの機能を使ったが、ISC DHCPD、
-tftp-serverパッケージのtftpdを使ってネットワークブートすることも
-可能である。すでにdhcpdとしてISC dhcpdを使っているところでは
-設定を共通化できるので便利かもしれない。
+[[NetworkBoot|NetworkBoot]] ではdnsmasqのdhcp, tftpの機能を使ったが、
+
+- ISC DHCPD、
+- tftp-serverパッケージのtftpd
+
+を使ってネットワークブートすることも可能である。
+すでにdhcpdとしてISC dhcpdを使っているところでは設定を共通化できるので便利かもしれない。
 
 参考ページ
 
 [HOWTO: configuring network booting using isc-dhcp-server options](https://www.raspberrypi.org/forums/viewtopic.php?t=209247)
 
-# 利用Raspberry Pi
+## 利用機材
+
+- Raspberry Pi 3 Model B+
+- ネットワークスイッチ
+    - CentreCOM GS908TPL V2
+    - Buffalo LSW5-GT-8NS/BK
+- サーバーPC Dell Precision T3400
+    - NICはtg3
+    - CentOS 7
+
+Raspberry Pi 3 Model B+のファームウェアのバージョンは以下のとおり。
+ファームウェアのバージョンはvcgencmd versionでわかる。
+
+    # vcgencmd version
+    Mar 27 2019 15:45:53
+    Copyright (c) 2012 Broadcom
+    version 2e98b31d18547962e564bdf88e57b3df7085c29b (clean) (release) (start)
+
+ファームウェアのアップデートはSDカードからブートしてapt-get update; apt-get upgrade
+をするとあがる。電源リサイクルが必要かもしれない(未確認)。
+
+    # vcgencmd version
+    # apt-get update
+    # apt-get upgrade
+    # vcgencmd version
+
+## シリアル番号を調べる
 
 今回はRaspberry Pi 3 type B +を使った。SDカードをぬいておけば
 自動でネットワークブートを試みるようになっていた。
@@ -21,9 +50,10 @@ tftp-serverパッケージのtftpdを使ってネットワークブートする�
 
 でわかる。
 
-# /etc/dhcp/dhcpd.confの設定
+## /etc/dhcp/dhcpd.confの設定
 
 diskless00はPCのdiskless client、hsrp05-exp0がRaspberry Pi 3+。
+MACアドレスを利用して固定IPアドレスを割り当てる設定にした。
 
     default-lease-time 180;
     max-lease-time 180;
@@ -56,6 +86,7 @@ diskless00はPCのdiskless client、hsrp05-exp0がRaspberry Pi 3+。
         filename "bootcode.bin";
     }
 
+PCでCentOSをネットワークブートするときに比べると、
 option tftp-server-name "192.168.10.204"; が必要なようだ。
 
 # /var/lib/tftpboot へファイルを配置
@@ -67,18 +98,18 @@ bootcode.binだけはtftpboot直下におく。
 その他はシリアル番号と同じ名前のディレクトリを作り、その下に配置する。
 
     /var/lib/tftpboot/bootcode.bin
-                     /123456/COPYING.linux
-                            /LICENCE.broadcom
-                            /LICENSE.oracle
-                            /bcm2708-rpi-0-w.dtb
+                     /12345678/COPYING.linux
+                              /LICENCE.broadcom
+                              /LICENSE.oracle
+                              /bcm2708-rpi-0-w.dtb
                                :
-                            /kernel.img
-                            /kernel7.img
-                            /start.elf
-                            /start_cd.elf			    
+                              /kernel.img
+                              /kernel7.img
+                              /start.elf
+                              /start_cd.elf			    
                                :
 
-# NFS root
+## NFS root
 
 NFSは、dnsmasqを使う場合と同じ。
 
@@ -87,16 +118,92 @@ NFSは、dnsmasqを使う場合と同じ。
 
 /home/raspi-root/12345678/ ディレクトリを作り、そこにSDカードから
 ルートパーティションのファイル群をコピーする。
+以下のディレクトリがならぶことになる。
 
-# /etc/fstabの修正
+    server# ls -l
+    total 36
+    drwxr-xr-x  2 root root 4096 May 14 11:07 bin
+    drwxr-xr-x  2 root root   24 May  9 14:28 boot
+    drwxr-xr-x  4 root root 4096 Apr  8 18:39 dev
+    drwxr-xr-x 95 root root 8192 May 14 16:38 etc
+    drwxr-xr-x  5 root root   41 Apr 22 15:33 home
+    drwxr-xr-x 16 root root 4096 Apr  8 18:58 lib
+    drwx------  2 root root    6 Apr  8 19:24 lost+found
+    drwxr-xr-x  2 root root    6 Apr  8 18:37 media
+    drwxr-xr-x  2 root root    6 Apr  8 18:37 mnt
+    drwxr-xr-x  3 root root   16 Apr  8 18:48 opt
+    drwxr-xr-x  2 root root    6 Feb 18 00:05 proc
+    drwx------  3 root root  134 May 14 11:15 root
+    drwxr-xr-x  5 root root   56 Apr  8 18:49 run
+    drwxr-xr-x  2 root root 4096 May 14 11:07 sbin
+    drwxr-xr-x  2 root root    6 Apr  8 18:37 srv
+    drwxr-xr-x  2 root root    6 Feb 18 00:05 sys
+    drwxrwxrwt  8 root root  182 May 15 12:45 tmp
+    drwxr-xr-x 12 root root  131 Apr 22 15:33 usr
+    drwxr-xr-x 11 root root  151 Apr  8 19:25 var
+
+## /etc/fstabの修正
 
 SDカードからファイル群をとってきたときには/etc/fstabからSDカードの
-行を消す(あるいはコメントアウト)しておく。
+行を消す(あるいはコメントアウト)しておく。SDカードのパーティションを
+示す設定が残っているとルートファイルシステムをマウントできず起動しない。
 
-# Raspberry Pi 3 Type Bがブートできない
+## ネットワークの設定
 
-RPi 3 Type B+ (プラスがあるもの)は上記設定でネットワークブートできたのだが
-プラスがつかないRPi 3 Type Bは上記設定ではブートできない。
+/home/raspi-root/12345678/etc/dhcpcd.confで起動後のネットワークの
+設定を行う。static IPアドレスを割り当てるには
+
+    # Example static IP configuration:
+    interface eth0
+    static ip_address=192.168.0.20/24
+    #static ip6_address=fd51:42f8:caae:d92e::ff/64
+    #static routers=192.168.0.1
+    #static domain_name_servers=192.168.0.1 8.8.8.8 fd51:42f8:caae:d92e::1
+
+のようにしておく。
+
+## ブート結果
+
+以上の設定でRaspberry Pi 3 Model B+は、上記2種類のネットワークスイッチを
+介して正常にブートした。
+
+## (補遺) Raspberry Pi 3 Model Bがブートできない
+
+手元にRPi 3 Model B(プラスが付かない100Mbps Ethernetのもの)があったので
+これも上記設定でよいか試してみたが、ネットワークブートできるとは
+かぎらないという結果だった。
+
+使ったファームウェアはModel B+と同じ:
+
+    # vcgencmd version
+    Mar 27 2019 15:45:53
+    Copyright (c) 2012 Broadcom
+    version 2e98b31d18547962e564bdf88e57b3df7085c29b (clean) (release) (start)
+
+調べてみると、途中のネットワークスイッチが変わると動作も変わり、
+- ネットワークスイッチを介せず、LANケーブルをPCとRPiで直結するとネットワークブートできた。
+- CentreCOM GS908TPLV2を介した場合は、PCサーバー側でtcpdumpで観察すると、
+1. DHCP DISCOVERのパケットは到着している、
+2. DHCP OFFERのパケットはPC側から送られているまでは進行しているが、tftpでファイルを取りには
+こない状態で動作が停止していた。
+- Buffalo LSW5-GT-8NS/BKを介した場合はRPi側からDHCP DISCOVERのパケットがでていない状態で
+停止していた。
+
+なおCentreCOM GS908TPLV2の場合、DHCP OFFERのあと、pingで(指定するIPアドレスは
+ネットワークブートに使うIPアドレスのどれでもよい)パケットを1回流すと
+tftpでのファイル取得が開始されるようになった。
+
+上記dhcpd.confではfixed addressを指定した。
+fixed addressを指定しないとrangeで指定したIPアドレスが動的に割り当てられるように
+なる。ISC dhcpdは動的に割り当てる場合は、DHCP DISCOVERパケットがやってくると、
+割り当てようとしているIPアドレスが使われていないか、pingを使い検査する
+(1秒以内に返答がないと使われていないと判断する)。検査後DHCP OFFERパケットを
+投げる。このpingが聞いているのかCentreCOMのスイッチでも
+dhcpd.confの設定が動的にIPアドレスを割り当てるときにはネットワークブートできた。
+BuffaloのスイッチはそもそもDHCP DISCOVERがPCサーバーに到着していないので
+range指定してもネットワークブートはできなかった。
+
+### その他+なしモデルのブート
 
 上の参考ページに
 
@@ -108,58 +215,5 @@ RPi 3 Type B+ (プラスがあるもの)は上記設定でネットワークブ�
     (3個余計にスペースがある)
     option vendor-encapsulated-options 6:1:3:a:4:0:50:58:45:9:14:0:0:11:52:61:73:70:62:65:72:72:79:20:50:69:20:42:6f:6f:74:ff;
 
-も試してみたが動かない。
-
-tcpdumpで見るとサーバーのdhcpがreplyしたあとtftpでファイルをとりにきていない。
-
-    IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request [|bootp]
-    IP 192.168.10.204.67 > 192.168.10.206.68: BOOTP/DHCP, Reply, length 300
-    (これ以降RPiからパケットがでてこない)
-
-RPi 3 Type Bのfirmwareは、
-
-    # vcgencmd version
-    Feb 12 2019 19:42:42
-    Copyright (c) 2012 Broadcom
-    version 8eff5e4023657a8b3b59e1f90dc966f62d74908c (clean) (release) (start)
-
-だったのをSDカードからブートし、apt-get update; apt-get upgradeで
-
-    # vcgencmd version
-    Mar 27 2019 15:45:53
-    Copyright (c) 2012 Broadcom
-    version 2e98b31d18547962e564bdf88e57b3df7085c29b (clean) (release) (start)
-
-になった。これはネットワークブートできたRPi 3 Type B+と同じバージョンだ。
-
-上のページ: [HOWTO: configuring network booting using isc-dhcp-server options](https://www.raspberrypi.org/forums/viewtopic.php?t=209247)
-にあるdhcpd.confでやってみるとブートした。が、ちょっと変更して
-
-    host hsrp03-exp0 {    # Pi3B
-        hardware ethernet b8:27:eb:5a:5a:bf;
-        fixed-address 192.168.10.207; # これを追加
-        option host-name "hsrp03-exp0";
-    }
-
-fixed-addressを追加すると
-
-    IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request [|bootp]
-    IP 192.168.10.204.67 > 192.168.10.206.68: BOOTP/DHCP, Reply, length 300
-
-で止まってしまってtftpでファイルをとりにこない。
-tcpdumpで、fixed-addressを付けるときと付けないときとで送られるdhcp option
-を見ても違いはない。
-fixed-addressを付けないときはDHCP OFFERのまえにサーバーから192.168.10.206に
-pingが送られている。
-ということで、ためしに上のBOOTP/DHCP replyで止まっているところでpingを送って
-みたらtftpでファイル取得を始め、ネットワークブートができるようになった。
-
-dhcpd.confの設定をType B+と同様に戻して、BOOTP/DHCP replyのところで止まっている
-状態で、同じネットワークスイッチにつながっているマシンであらぬ方向にpingを
-流したらtftpでファイル取得を開始するようになった。
-
-ということで、dhcpd.confの設定はType B+と同様でよく、BOOTP/DHCP replyが
-届いていないか、ほかのへんな状態になっているのではないか?
-
-使用していたスイッチはCentreCOMのGS908TPLだがBuffaloのものに変えたら
-サーバー側にBOOTP/DHCP Requestすら到達しなくなってしまった。
+も試してみたが動かない。そもそもケーブル直結でネットワークブートできているので
+dhcpd.confの設定問題ではなさそうだ。
