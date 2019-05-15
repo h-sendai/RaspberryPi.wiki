@@ -202,8 +202,8 @@ fixed addressを指定しないとrangeで指定したIPアドレスが動的に
 投げる。このpingが有効に働いているのかCentreCOMのスイッチでも
 dhcpd.confの設定が動的にIPアドレスを割り当てるときにはネットワークブートできた。
 
-<a href="images/raspi-networkboot-ok.png">fixed addressを指定しない場合のdhcp部分パケットキャプチャ</a>
-<a href="images/raspi-networkboot-ng.png">fixed addressを指定した場合のdhcp部分パケットキャプチャ</a>
+- <a href="images/raspi-networkboot-ok.png">fixed addressを指定しない場合のdhcp部分パケットキャプチャ</a>
+- <a href="images/raspi-networkboot-ng.png">fixed addressを指定した場合のdhcp部分パケットキャプチャ</a>
 
 BuffaloのスイッチはそもそもDHCP DISCOVERがPCサーバーに到着していないので
 range指定してもネットワークブートはできなかった。
