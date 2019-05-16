@@ -296,4 +296,7 @@ SDカードにbootcode.binのみをいれるセットでは無事ネットワー
     Done ARP for 192.168.10.204 got 00:10:18:YY:YY:YY
     Read File: config.txt, 1607 (bytes)
 
+ネットワークブートの機能が追加されたときの
+[Rasbperrypi Blog](https://www.raspberrypi.org/blog/pi-3-booting-part-ii-ethernet-all-the-awesome/)
+になにやらスイッチを選ぶという話が書いてある。
 
