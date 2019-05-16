@@ -167,6 +167,17 @@ SDカードからファイル群をとってきたときには/etc/fstabからSD
 以上の設定でRaspberry Pi 3 Model B+は、上記2種類のネットワークスイッチを
 介して正常にブートした。
 
+ブート時のDHCP DISCOVERとOFFERそれに続くtftpサーバー検出のためのARP、
+およびtftpでのファイルダウンロードの先頭付近のパケットキャプチャ:
+
+0.000000 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from b8:27:eb:XX:XX:XX, length 322
+0.000177 IP 192.168.10.204.67 > 192.168.10.207.68: BOOTP/DHCP, Reply, length 300
+0.010507 ARP, Request who-has 192.168.10.204 tell 192.168.10.207, length 46
+0.010521 ARP, Reply 192.168.10.204 is-at 00:10:18:48:29:e6, length 28
+0.014953 IP 192.168.10.207.49153 > 192.168.10.204.69:  35 RRQ "XXXXXX/start.elf" octet tsize 0
+0.019376 IP 192.168.10.204.58441 > 192.168.10.207.49153: UDP, length 16
+0.019501 IP 192.168.10.207.49153 > 192.168.10.204.58441: UDP, length 4
+
 ## (補遺) Raspberry Pi 3 Model Bがブートできない
 
 手元にRPi 3 Model B(プラスが付かない100Mbps Ethernetのもの)があったので
