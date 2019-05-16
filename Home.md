@@ -74,17 +74,6 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 
 ## 起動後のあれこれ
 
-### ssh server
-
-bootパーティションにsshというファイルを作っていなかったときに
-sshdを起動するように設定するには、モニター、キーボードを(デスクトップ
-環境ありを選択した場合はマウスも)接続してログインするか、あるいはシリアルコンソールから
-ログインし
-	
-    sudo systemctl enable ssh
-
-する。
-
 ### ログイン
 
 ユーザー名 pi、パスワード raspberryでログインする。ログイン後、passwdコマンドで
@@ -130,6 +119,17 @@ piユーザーを無効化する:
 
 これで/etc/shadowのパスワードハッシュの先頭に "!" が入って無効化される。
 再び有効化するにはusermod -U pi。
+
+### ssh server
+
+bootパーティションにsshというファイルを作っていなかったときに
+sshdを起動するように設定するには、モニター、キーボードを(デスクトップ
+環境ありを選択した場合はマウスも)接続してログインするか、あるいはシリアルコンソールから
+ログインし
+	
+    sudo systemctl enable ssh
+
+する。
 
 ### static IPアドレス
 
