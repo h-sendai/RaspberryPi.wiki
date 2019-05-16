@@ -1,5 +1,11 @@
 # Raspberry Piのメモ
- 
+
+## 解説文書
+
+* [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/)
+    * [Setup](https://www.raspberrypi.org/documentation/setup/)
+    * [Installation](https://www.raspberrypi.org/documentation/installation/)
+
 ## Raspbianをセットするときのメモ
 
 以下Scientific LinuxをSLと書く。CentOSでもSLと同様のコマンドが使える。
