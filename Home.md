@@ -142,6 +142,10 @@ static IPアドレスを付ける場合は/etc/dhcpcd.confを編集する。
     #static routers=192.168.0.1
     #static domain_name_servers=192.168.0.1 8.8.8.8 fd51:42f8:caae:d92e::1
 
+### ホスト名の設定
+
+/etc/hostnameを編集する。
+
 ### NTPの設定
 
 ntpパッケージは入っていないが、かわりにsystemd-timesyncdを使ってsntpで時刻同期が可能。
@@ -190,10 +194,6 @@ B3 splash screen Choose graphical splash screen or text bootで
 noを選択する。
 
 あるいは/boot/cmdline.txtからsplash quietの2単語を取り除く。
-
-### ホスト名の設定
-
-/etc/hostnameを編集する。
 
 ### タイムゾーンの設定
 
