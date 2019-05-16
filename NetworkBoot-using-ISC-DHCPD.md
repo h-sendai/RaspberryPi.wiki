@@ -239,3 +239,50 @@ Raspberry Pi 3 Model Bはイーサネットは100Mbps、Model B+は1Gbpsに
 
 (註) Model B+で1Gbpsになったといっても、その上流はUSB 2なので
 実際には200Mbpsくらいしか出ない。
+
+### RPi 3 Model 3 (プラスなし)ログ
+
+[bootmodes解説](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)
+にあるようにSDカードVFATパーティションにbootcode.binだけをいれて
+
+    sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
+
+とするとearly stage UARTが有効になる。出力は115200-8-N-1で出るので
+USBシリアルケーブルをGND、GPIO14, GPIO15に接続しておくと起動の様子
+がわかる。
+
+bootcode.binのみをSDカードにいれておいてネットワークブートできる
+環境で電源をいれるとネットワークブートする。プラスなしRPi Model Bは
+SDカードにbootcode.binのみをいれるセットでは無事ネットワークブートした。
+下のようなログがでた(後半省略)
+
+    Raspberry Pi Bootcode
+    
+    Found SD card, config.txt = 0, start.elf = 0, recovery.elf = 0, timeout = 0
+    Trying USB
+    Hub device found at addr 4, enumerating HUB
+    Initialise hub
+    Found 5 ports, multi_tt = 1
+    Setting interface 0
+    Enabling PORT POWER on port 1
+    Enabling PORT POWER on port 2
+    Enabling PORT POWER on port 3
+    Enabling PORT POWER on port 4
+    Enabling PORT POWER on port 5
+    Waiting for devices to respond to reset
+    Found device on port 1
+    Found highspeed device
+    Device found: type = Ethernet adapter, addr = 5
+    Found device on port 4
+    Ignoring low speed device
+    Trying booting from Ethernet device addr 5
+    Initialise ethernet with MAC b8:27:eb:XX:XX:XX
+    Wait for Link up
+    Link up
+    Sending DHCP request
+    Waiting for dhcp_reply
+    ARP request: my IP addr 192.168.10.207 my eth_addr b8:27:eb:XX:XX:XX ARP for addr 192.168.10.204
+    Done ARP for 192.168.10.204 got 00:10:18:YY:YY:YY
+    Read File: config.txt, 1607 (bytes)
+
+
