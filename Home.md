@@ -129,11 +129,10 @@ piユーザーを無効化する:
 bootパーティションにsshというファイルを作っていなかったときに
 sshdを起動するように設定するには、モニター、キーボードを(デスクトップ
 環境ありを選択した場合はマウスも)接続してログインするか、あるいはシリアルコンソールから
-ログインし
-	
-    sudo systemctl enable ssh
+ログインし次のコマンドを実行する。
 
-する。
+    sudo systemctl start ssh
+    sudo systemctl enable ssh (リブート後に自動起動)
 
 ### static IPアドレス
 
