@@ -85,9 +85,14 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 できるようになっている)。日本語キーボード、US英語キーボードだとキーアサインが
 違うので設定しなおす。設定しなおすにはsudo raspi-configコマンドを起動してlocalisation
 からキーボードの設定を選ぶ。
-4. Localisation Options → I3 Change Keyboard Layout → Generic 105-key (Intl) PC
-→ Other → English (US) → English (US) → The Default for the keyboard layout
-→ No composite key
+1. 4. Localisation Options
+1. I3 Change Keyboard Layout
+1. Generic 105-key (Intl) PC
+1. Other
+1. English (US)
+1. English (US) (sic)
+1. The Default for the keyboard layout
+1. No composite key
 リブートは必要ない。
 
 ### locale、timezoneのセット
