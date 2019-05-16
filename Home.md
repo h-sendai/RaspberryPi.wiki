@@ -84,8 +84,8 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 キーボードの設定はデフォルトでUKキーボードになっている(ユーロ記号などが入力
 できるようになっている)。日本語キーボード、US英語キーボードだとキーアサインが
 違うので設定しなおす。設定しなおすにはsudo raspi-configコマンドを起動してlocalisation
-からキーボードの設定を選ぶ。
-1. 4. Localisation Options
+からキーボードの設定を選ぶ。リブートは必要ない。
+1. ４ Localisation Options
 1. I3 Change Keyboard Layout
 1. Generic 105-key (Intl) PC
 1. Other
@@ -93,7 +93,6 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 1. English (US) (sic)
 1. The Default for the keyboard layout
 1. No composite key
-リブートは必要ない。
 
 ### locale、timezoneのセット
 
