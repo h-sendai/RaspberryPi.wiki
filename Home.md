@@ -83,7 +83,7 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 
 キーボードの設定はデフォルトでUKキーボードになっている(ユーロ記号などが入力
 できるようになっている)。日本語キーボード、US英語キーボードだとキーアサインが
-違うので設定しなおす。設定しなおすにはraspi-configコマンドを起動してlocalisation
+違うので設定しなおす。設定しなおすにはsudo raspi-configコマンドを起動してlocalisation
 からキーボードの設定を選ぶ。
 4. Localisation Options → I3 Change Keyboard Layout → Generic 105-key (Intl) PC
 → Other → English (US) → English (US) → The Default for the keyboard layout
@@ -93,12 +93,12 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 ### locale、timezoneのセット
 
 デフォルトではen_GB.UTF-8だけが定義されている。
-raspi-configコマンドで 4. Localisation Options -> I1 Change Localeで
+sudo raspi-configコマンドで 4. Localisation Options -> I1 Change Localeで
 en_US.UTF-8, ja_JP.UTF-8 も追加しておく。デフォルトを変更する
 ダイアログがでるので適当によいものを選択する。C.UTF-8というのが一番無難か?
 リブート後に有効化される。
 
-タイムゾーンはraspi-configの 4. Localisation Options → I2 Change Timezone
+タイムゾーンはsudo raspi-configの 4. Localisation Options → I2 Change Timezone
 → Asia → Tokyo で日本時間にセットされる。リブートなしで有効になる。
 
 ### ユーザー登録、piユーザーの無効化
@@ -179,7 +179,7 @@ ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpd�
 
 ### デスクトップで起動するのをやめる、piユーザーの自動ログインをやめる
 
-raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちから
+sudo raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちから
 適切なものを選択する。以下のものが選択可能である。
 
 * B1 Console           Text console, requiring user login
@@ -189,7 +189,7 @@ raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちから
 
 ### text consoleを選んだあとsplash screenを止める
 
-raspi-configコマンドの 3 Boot Options → B1 Desktop /CLI →
+sudo raspi-configコマンドの 3 Boot Options → B1 Desktop /CLI →
 B3 splash screen Choose graphical splash screen or text bootで
 noを選択する。
 
@@ -197,7 +197,7 @@ noを選択する。
 
 ### タイムゾーンの設定
 
-raspi-configで設定するほかtimedatectlでも設定できる。
+sudo raspi-configで設定するほかtimedatectlでも設定できる。
 
     timedatectl set-timezone Asia/Tokyo
 
@@ -211,7 +211,7 @@ IPv6を無効化するには/etc/sysctl.d/local.confファイルを作って
 
 ### シリアルからログインする
 
-raspi-configを起動して、5 Interface Options →
+sudo raspi-configを起動して、5 Interface Options →
 P6 Serial Enable/Disable shell and kernel messages on the serial connection
 を選択し、Yesで有効化する。リブートが必要。
 <a href="wiki/images/raspi-serial-console.jpg">写真</a>
