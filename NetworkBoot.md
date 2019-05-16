@@ -2,6 +2,7 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 
 ## 情報のありか
 
+- [Raspberry Piブートモード解説文書](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)
 - Raspberry Pi財団のチュートリアル: [NETWORK BOOT YOUR RASPBERRY PI](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/net_tutorial.md)
 - [Raspberry Pi 3でPXEネットワークブート](http://akkiesoft.hatenablog.jp/entry/20160806/1470411342)
 - [Raspberry Piで簡単にネットワークブートができるようになったよ、という話](https://qiita.com/ysugi/items/ee88eed56e0234028228)
