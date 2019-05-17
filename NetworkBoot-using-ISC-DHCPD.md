@@ -18,6 +18,7 @@
 - ネットワークスイッチ
     - CentreCOM GS908TPL V2
     - Buffalo LSW5-GT-8NS/BK
+    - NETGEAR GS105
 - サーバーPC Dell Precision T3400
     - NICはtg3
     - CentOS 7
@@ -164,7 +165,7 @@ SDカードからファイル群をとってきたときには/etc/fstabからSD
 
 ## ブート結果
 
-以上の設定でRaspberry Pi 3 Model B+は、上記2種類のネットワークスイッチを
+以上の設定でRaspberry Pi 3 Model B+は、上記3種類のネットワークスイッチを
 介して正常にブートした。
 
 ブート時のDHCP DISCOVERとOFFERそれに続くtftpサーバー検出のためのARP、
@@ -193,7 +194,7 @@ SDカードからファイル群をとってきたときには/etc/fstabからSD
 
 調べてみると、途中のネットワークスイッチが変わると動作も変わり、
 - ネットワークスイッチを介せず、LANケーブルをPCとRPiで直結するとネットワークブートできた。
-- CentreCOM GS908TPLV2を介した場合は、PCサーバー側でtcpdumpで観察すると、
+- CentreCOM GS908TPLV2およびNETGEAR GS105を介した場合は、PCサーバー側でtcpdumpで観察すると、
 DHCP DISCOVERのパケットは到着している、
 DHCP OFFERのパケットはPC側から送られているまでは進行しているが、tftpでファイルを取りには
 こない状態で動作が停止していた。ネットワークスイッチのLEDは正常に点灯していた。
@@ -201,7 +202,7 @@ DHCP OFFERのパケットはPC側から送られているまでは進行して�
 パケットが観測されなかった。当然ネットワークブートはできていない。
 ネットワークスイッチのLEDは正常に点灯していた。
 
-なおCentreCOM GS908TPLV2の場合、DHCP OFFERのあと、pingで(指定するIPアドレスは
+なおCentreCOM GS908TPLV2およびNETGEAR GS105の場合、DHCP OFFERのあと、pingで(指定するIPアドレスは
 ネットワークブートに使うIPアドレスのどれでもよい)パケットを1回流すと
 tftpでのファイル取得が開始され、正常にネットワークブートできた。
 
