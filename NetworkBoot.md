@@ -175,7 +175,8 @@ nfsサーバーの起動は
 ここにRaspberry Piのルートパーティションをコピーする。
 SDカードからコピーするか
 イメージファイルをマウントしてコピーするかする。イメージファイルは
-kpartxを使うとマウント可能になる:
+kpartxを使うとマウント可能になる
+(kpartxはEL 7ならkpartx rpmパッケージに入っている):
 
     kpartx -a /home/username/2017-11-29-raspbian-stretch-lite.img
     mount /dev/mapper/loop0p2 /mnt
