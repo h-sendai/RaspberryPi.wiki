@@ -80,8 +80,15 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 
 キーボードの設定はデフォルトでUKキーボードになっている(ユーロ記号などが入力
 できるようになっている)。日本語キーボード、US英語キーボードだとキーアサインが
-違うので設定しなおす。設定しなおすにはsudo raspi-configコマンドを起動してlocalisation
-からキーボードの設定を選ぶ。リブートは必要ない。
+違うので設定しなおす。設定しなおすには
+
+    root# export LANG=C.UTF-8
+    root# raspi-config
+
+とする。LANG=C.UTF-8にすることで以下の選択メニューで
+"Generic 105-key (Intl) PC"と表示されるようになる(デフォルトでは
+アクサン付きの文字が表示される）。
+Localisationからキーボードの設定を選ぶ。リブートは必要ない。
 1. ４ Localisation Options
 1. I3 Change Keyboard Layout
 1. Generic 105-key (Intl) PC
@@ -107,7 +114,7 @@ en_US.UTF-8, ja_JP.UTF-8 も追加しておく。デフォルトを変更する
 新規ユーザーを登録。sudoグループに追加しておくとsudoでroot権限がとれる。
 
     groupadd -g 5001 usergroup
-    useradd -u 5001 -g 5001 -s /bin/bash -m -G sudo username
+    useradd -m -u 5001 -g 5001 -s /bin/bash -G sudo username
     passwd username
 
 必要ならrootパスワードを付ける:
@@ -186,6 +193,14 @@ sudo raspi-configコマンドの 3 Boot Options → B1 Desktop /CLIのうちか�
 * B2 Console Autologin Text console, automatically logged in as 'pi'
 * B3 Desktop           Desktop GUI, requiring user login
 * B4 Desktop Autologin Desktop GUI, automatically logged in as 'pi' user
+
+### デスクトップの端末エミュレータでctrlとcapslockを交換する
+
+/etc/default/keyboardで
+
+    XKBOPTIONS="ctrl:swapcaps"
+
+と変更してリブートする。
 
 ### text consoleを選んだあとsplash screenを止める
 
