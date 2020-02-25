@@ -82,7 +82,7 @@ libvirtd用dnsmasqの設定は今回利用する設定するとは違うもの�
 設定ファイルは/etc/dnsmasq.conf。設定ファイルはSL6、7とで
 pxe-serviceの行が違っている
 
-    # SL 7
+    # SL 7, CentOS 8
     port=0
     bogus-priv
     interface=enp2s0
@@ -119,7 +119,7 @@ SL 6と7とで違うのはこの行だけ。
 
 dnsmasqを起動:
 
-    (SL 7)
+    (SL 7, CentOS 8)
     systemctl start dnsmasq
     リブート後に自動起動するには
     systemctl enable dnsmasq
@@ -157,7 +157,7 @@ NFSサーバーの設定。サーバーのインストール:
 
 nfsサーバーの起動は
 
-    (SL 7)
+    (SL 7, CentOS 8)
     systemctl start nfs-server
     (自動起動するなら)
     systemctl enable nfs-server
