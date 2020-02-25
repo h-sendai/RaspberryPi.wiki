@@ -14,6 +14,12 @@ SDカードにFAT32領域を作成し、そこに
 SDカードにbootcode.binというファイルをおくだけで
 ネットワークブートすることができます。
 
+Raspberry Pi 4ではeepromが新設されそのなかにfirmwareが入っていて
+そこでブート順番が決まります。ネットワークブートするには
+firmwareを書き換える必要があります。
+[Raspberry Pi財団のPi Bootlader Configuration](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md)にその方法が書いてあります。サーバー側設定は
+下記のとおりでOKです。
+
 ## 動作
 
 - PXE、tftpでブートファイルシステムを取得
