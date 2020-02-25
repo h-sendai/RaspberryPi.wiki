@@ -192,9 +192,12 @@ fstab (上の例だと/home/nfs/12345678/etc/fstab)を下のようにprocから
 
 /var/tftpboot/12345678/cmdline.txtの編集:
 
-    console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/12345678,vers=3 rw ip=dhcp rootwait elevator=deadline
+    console=serial0,115200 console=tty1 root=/dev/nfs nfsroot=192.168.10.204:/home/nfs/12345678,vers=3,proto=tcp rw ip=dhcp rootwait elevator=deadline
 
 nfsroot=でvers=3を指定しておかないとNFSマウントできない。
+NFSサーバー側がCentOS 8の場合は、CentOS 8からはNFS over UDP
+のサポートがなくなったのでnfsroot=にproto=tcpを入れておく
+必要がある。
 console=serial0,115200でシリアルコンソールにもメッセージがでるようにしておくと
 端末エミュレータのスクロールバックで起動メッセージを全部読めるので便利。
 
