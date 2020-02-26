@@ -67,6 +67,14 @@ Raspberry Pi 2ではconfig.txtの書き換えを行ってリブートしても
 vcgencmd opt_dumpで上のように 3020000aに変わることはありませんので
 この作業は必要ありません。
 
+## Raspberry Pi 4の準備
+
+Raspberry Pi 4ではEEPROMが付き、そのなかにブートローダーが
+入っている。ブート順はブートローダー内で指定されているため
+ネットワークブートするためにはブートローダーを書き換える必要が
+ある。[[RasPi4-Bootloader|RasPi4-Bootloader]] に書き換え方法を
+まとめておいた。
+
 ## PXEサーバー、tftpサーバー、NFSサーバーの準備
 
 dnsmasqでPXE、tftpサーバーを構築する。dnsmasqはDNS, DHCP, TFTP
