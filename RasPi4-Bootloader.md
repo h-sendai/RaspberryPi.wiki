@@ -1,0 +1,118 @@
+# Raspberry Pi 4 EEPROM内ブートローダーの書き換え
+
+これはEEPROM内のブートローダー書き換えメモである。
+
+Raspberry Pi 4からEEPROMが付き、その中にブートローダーが格納
+されている。
+
+ブート順番はブートローダー内で設定されている。ネットワークブート
+する場合にはブートローダーを書き換え、ブート順番を変更する必要がある。
+
+## URLメモ
+
+Raspberry Pi財団のドキュメント:
+
+- https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md
+- https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md
+
+## 設定値の取得
+
+現在のブートローダー設定値は下のコマンドで取得できる：
+
+     sudo vcgencmd bootloader_config
+
+## 変更方法
+
+ブートローダー設定値はファームウェア内に組み込まれているので
+変更するには
+
+1. ファームウェアから設定値をとりだす
+2. 設定値を変更する
+3. 変更した設定値をもとにファームウェアファイルを作る
+4. ファームウェアファイルをEEPROMに書く
+
+という順で作業する。
+
+### ファームウェアの準備
+
+aptコマンドを使うとファームウェアのダウンロードされ、最新リリース版
+がEEPROMに書き込まれる。
+
+    apt update
+    apt upgrade
+    apt upgrade-full
+    (reboot)
+
+beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
+ディレクトリにある。日付の新しいものをコピーして作業を行う。
+
+### 設定値の取り出し
+
+    mkdir eeprom (作業ディレクトリの作成、移動)
+    cd eeprom
+    cp /lib/firmware/raspberrypi/bootloader/beta/pieeprom-2020-01-17.bin pieeprom.bin
+    rpi-eeprom-config pieeprom.bin > bootconf.txt
+
+これで設定値が書かれたファイルbootconf.txtができる。これを編集する。
+
+デフォルトでは以下のようなbootconf.txtになっている。
+
+    [all]
+    BOOT_UART=0
+    WAKE_ON_GPIO=1
+    POWER_OFF_ON_HALT=0
+    DHCP_TIMEOUT=45000
+    DHCP_REQ_TIMEOUT=4000
+    TFTP_FILE_TIMEOUT=30000
+    TFTP_IP=
+    TFTP_PREFIX=0
+    BOOT_ORDER=0x1
+    SD_BOOT_MAX_RETRIES=3
+    NET_BOOT_MAX_RETRIES=5
+    [none]
+    FREEZE_VERSION=0
+
+### 設定値の変更
+
+以下の値を変更して動作を確認した。
+他の利用可能な値は
+https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md
+に書いてある。
+
+#### BOOT_UART
+
+1ならブート時にデバッグ出力がGPIO 14 15のUARTにでる。
+デフォルト値は0。
+
+#### BOOT_ORDER
+
+- 0x0 NONE
+- 0x1 SD card
+- 0x2 Network
+
+デフォルト値は0x1 (SD card)。
+
+下位ビットが優先されるので まずSD cardからのブートを試みて、
+だめならネットワークブート に切り替える場合は0x21とセットする。
+
+### ファームウェアファイルの作成
+
+次のコマンドでファームウェアファイルを作る。
+pieeprom-new.binが作られたファームウェアファイル。
+
+    rpi-eeprom-config --out pieeprom-new.bin --config bootconf.txt pieeprom.bin
+
+### EEPROMに書く
+
+次のコマンドでEEPROMに書く。
+
+    # sudo rpi-eeprom-update -d -f ./pieeprom-new.bin
+    BCM2711 detected
+    *** INSTALLING ./pieeprom-new.bin  ***
+    EEPROM update pending. Please reboot to apply the update.
+    # sudo reboot
+
+## リカバリ
+
+変になってしまった場合はdownloadページからrecoveryイメージをダウンロードし
+SDカードに書き、そのSDカードから起動する。やったことはない。
