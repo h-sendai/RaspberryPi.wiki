@@ -273,3 +273,34 @@ dhcp-host行を追加する。
 dhcp-host行は必要なぶん、複数指定できる。試してみたらたしかにこれで
 固定IPアドレスとして送られる。が、ときどきブートしないようなんだが。
 使用RaspiはRPi 3 Model B (プラスなし)。
+
+## mmc0: Timeout waiting for hardware cmd interrupt.というログが定期的にでる
+
+次のようなログが定期的にでることがある。
+
+    mmc0: Timeout waiting for hardware cmd interrupt.
+    mmc0: sdhci: ============ SDHCI REGISTER DUMP ===========
+    mmc0: sdhci: Sys addr:  0x00000000 | Version:  0x00001002
+    mmc0: sdhci: Blk size:  0x00000000 | Blk cnt:  0x00000000
+    mmc0: sdhci: Argument:  0x80000c08 | Trn mode: 0x00000000
+    mmc0: sdhci: Present:   0x1fff0001 | Host ctl: 0x00000001
+    mmc0: sdhci: Power:     0x0000000f | Blk gap:  0x00000080
+    mmc0: sdhci: Wake-up:   0x00000000 | Clock:    0x0000f447
+    mmc0: sdhci: Timeout:   0x00000000 | Int stat: 0x00000000
+    mmc0: sdhci: Int enab:  0x00ff1003 | Sig enab: 0x00ff1003
+    mmc0: sdhci: ACmd stat: 0x00000000 | Slot int: 0x00000000
+    mmc0: sdhci: Caps:      0x45ee6432 | Caps_1:   0x0000a525
+    mmc0: sdhci: Cmd:       0x0000341a | Max curr: 0x00080008
+    mmc0: sdhci: Resp[0]:   0x00000000 | Resp[1]:  0x00000000
+    mmc0: sdhci: Resp[2]:   0x00000000 | Resp[3]:  0x00000000
+    mmc0: sdhci: Host ctl2: 0x00000000
+    mmc0: sdhci: ADMA Err:  0x00000000 | ADMA Ptr: 0x00000000
+    mmc0: sdhci: ============================================
+
+https://github.com/raspberrypi/linux/issues/3092#issuecomment-589981998
+にあるように/boot/config.txt (に相当するNFSサーバー側のファイル)に
+
+    # /boot/config.txt
+    dtparam=sd_poll_once=on
+
+と書くと出なくなる。
