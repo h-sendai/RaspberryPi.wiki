@@ -82,19 +82,22 @@ dnsmasqでPXE、tftpサーバーを構築する。dnsmasqはDNS, DHCP, TFTP
 
 Scinentific Linux 6, 7ではlibvirtdが動いている場合がある。
 libvirtdが起動していると自動的にlibvirtd用にdnsmasqが起動する。
-libvirtd用dnsmasqの設定は今回利用する設定するとは違うものに
-なっているのでlibvirtdを起動しないようにセットする必要が
-ある。
+libvirtd用dnsmasqは独立な設定ファイルを利用するので特に
+気にする必要はない。
+たとえばKVMでnatネットワークとIsolated networkを利用している
+場合、pgrep -af dnsmasqの出力は次のようになっており独立した
+dnsmasqプロセスがあることがわかる。
 
-    (SL 7) systemctl stop libvirtd
-           systemctl disable libvirtd
-           リブート
-    (SL 6) service libvirtd stop
-           chkconfig libvirtd off
-           リブート
+    2236 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/isolate_net1.conf --leasefile-ro --dhcp-script=/usr/libexec/libvirt_leaseshelper
+    2237 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/isolate_net1.conf --leasefile-ro --dhcp-script=/usr/libexec/libvirt_leaseshelper
+    2336 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf --leasefile-ro --dhcp-script=/usr/libexec/libvirt_leaseshelper
+    2337 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf --leasefile-ro --dhcp-script=/usr/libexec/libvirt_leaseshelper
+    3252 /usr/sbin/dnsmasq -k
 
-設定ファイルは/etc/dnsmasq.conf。設定ファイルはSL6、7とで
-pxe-serviceの行が違っている
+PID 3252が/etc/dnsmasq.confあるいは/etc/dnsmasq.d/*.confを使うdnsmasqプロセス。
+
+dnsmasqの設定ファイルは/etc/dnsmasq.conf。あるいは/etc/dnsmasq.d/においた*.confファイル。
+Raspberry Piのネットワークブートに使う設定ファイルはSL6、7とでpxe-serviceの行が違っている
 
     # SL 7, CentOS 8
     port=0
