@@ -84,5 +84,7 @@ zipファイルをダウンロード。zipを展開。
 
 ## Todo
 
-apt-get updateなど外と通信することはできない。
+- apt-get updateなど外と通信することはできない。
+- Raspbian入出力がでている端末でC-cを叩くとqemu自体が終了する(Raspbian側に
+C-cが伝わらない)。
 
