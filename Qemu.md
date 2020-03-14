@@ -82,9 +82,15 @@ zipファイルをダウンロード。zipを展開。
 でsshdを起動するとホスト側からssh -p 5022 127.0.0.1でアクセス
 可能になる。
 
-## Todo
+qemu built-in DHCPによりIPアドレスが取得でき、qemuの
+IPマスカレードによりホスト側ネットワークを経由して外の
+サイトとアクセスができる。ただしTCP, UDPのみが実装されており、
+ICMPは実装されていないのでpingは使えない。
+(参考)
+https://wiki.archlinux.org/index.php/QEMU#User-mode_networking
 
-- apt-get updateなど外と通信することはできない。
+## ToDo
+
 - Raspbian入出力がでている端末でC-cを叩くとqemu自体が終了する(Raspbian側に
 C-cが伝わらない)。
 
