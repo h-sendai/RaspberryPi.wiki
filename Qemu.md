@@ -89,6 +89,49 @@ ICMPは実装されていないのでpingは使えない。
 (参考)
 https://wiki.archlinux.org/index.php/QEMU#User-mode_networking
 
+## ディスクの拡張
+
+ダウンロードしたraspbian liteイメージのままだとディスク領域が小さい
+ので上記参考にしたページの手順でディスク領域を拡張する。
+
+    centos7% qemu-img resize -f raw 2020-02-13-raspbian-buster-lite.img +4G
+    qemuでraspbianを起動後
+    root@raspberrypi:/home/pi# fdisk /dev/sda
+    Command (m for help): p
+    Disk /dev/sda: 5.7 GiB, 6144655360 bytes, 12001280 sectors
+    Disk model: QEMU HARDDISK
+    Units: sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disklabel type: dos
+    Disk identifier: 0x738a4d67
+    
+    Device     Boot  Start     End Sectors  Size Id Type
+    /dev/sda1         8192  532479  524288  256M  c W95 FAT32 (LBA)
+    /dev/sda2       532480 3612671 3080192  1.5G 83 Linux
+    (/dev/sda2のStartの値をメモする)
+    Command (m for help): d (dコマンドで2番目のパーティションをいったん削除)
+    Partition number (1,2, default 2): (リターンキーのみでよい)
+    Partition 2 has been deleted.
+
+    Command (m for help): n (primary 2を作る)
+    Partition type
+       p   primary (1 primary, 0 extended, 3 free)
+       e   extended (container for logical partitions)
+    Select (default p): p
+    Partition number (2-4, default 2):
+    First sector (2048-12001279, default 2048): 532480 (メモしておいたsda2のStartの値を入力する)
+    Last sector, +/-sectors or +/-size{K,M,G,T,P} (532480-12001279, default 12001279): (リターンのみでよい)
+
+    Created a new partition 2 of type 'Linux' and of size 5.5 GiB.
+    Partition #2 contains a ext4 signature.
+
+    Do you want to remove the signature? [Y]es/[N]o: n (ext4シグネチャは消さないようにする)
+
+このあとraspbianを再起動しresizeコマンドを実行する:
+
+    root@raspberrypi:/home/pi# resize2fs /dev/sda2
+
 ## ToDo
 
 - Raspbian入出力がでている端末でC-cを叩くとqemu自体が終了する(Raspbian側に
