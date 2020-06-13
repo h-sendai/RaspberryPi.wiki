@@ -32,6 +32,16 @@
 
 RaspbianあるいはRaspbian Liteのイメージをダウンロードする。
 
+#### Raspberry Pi OS (2020年5月にRaspbianからRaspberry Pi OSに改名された)
+
+* マスターサイト: https://www.raspberrypi.org/downloads/raspberry-pi-os/
+* 国内ミラー (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_armhf/
+* 国内ミラー (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_arm64/
+* デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
+* デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
+
+#### Raspbian
+
 * マスターサイト: https://www.raspberrypi.org/downloads/raspbian/
 * 国内ミラー: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/
 * デスクトップありイメージ: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/
