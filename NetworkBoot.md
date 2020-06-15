@@ -108,7 +108,8 @@ Raspberry Piのネットワークブートに使う設定ファイルはSL6、7�
     enable-tftp
     tftp-root=/var/tftpboot
     log-dhcp
-
+    dhcp-host=00:01:02:03:04:05,192.168.10.10,infinite
+    
     # SL 6
     port=0
     bogus-priv
@@ -133,6 +134,7 @@ SL 6と7とで違うのはこの行だけ。
 - enable-tftpでtftpを動作させる。
 - tftp-rootでtftpのルートディレクトリを指定。
 - log-dhcpでdhcpのログをとる。ログはsudo journalctlで読める。
+- dhcp-hostで固定IPアドレスを割り当てる。MACアドレス,IPアドレス,DHCPリース時間の順に書く。
 
 dnsmasqを起動:
 
