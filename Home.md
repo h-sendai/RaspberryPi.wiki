@@ -175,12 +175,16 @@ ntpサーバーは/etc/systemd/timesyncd.confで設定する。
 ### ソフトウェアパッケージのアップデート
 
 apt-getコマンドを使ってソフトウェアのアップデートを行う。
-間にProxyが入るときはhttp_proxy環境変数を設定しておく。
+間にProxyが入るときはhttp_proxy環境変数を設定しておく
+(デフォルトではsudoはsudoする前の環境変数をすべて引き継ぐ
+わけではないのでrootになってからhttp_proxy環境変数を
+設定する必要がある)。
 
-    % export http_proxy='http://proxy.server:80/'
+    % sudo -s
+    root# export http_proxy='http://proxy.server:80/'
 
-    % sudo apt-get update
-    % sudo apt-get upgrade
+    root# apt-get update
+    root# apt-get upgrade
 
 ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpdパッケージ
 が入っていれば、設定するだけで使える状態になっている。設定はたとえば
