@@ -314,3 +314,15 @@ https://github.com/raspberrypi/linux/issues/3092#issuecomment-589981998
     dtparam=sd_poll_once=on
 
 と書くと出なくなる。
+
+## bootcode.binでearly stage UART (Pre Raspberry Pi 4B)
+
+[Raspberry Piブートモード解説文書](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)にRPi 4B以前のRPiでearly stage UARTを
+有効にする方法が書いてある。
+
+    strings bootcode.bin | grep BOOT_UART
+    BOOT_UART=0
+
+となることを確認して、bootcode.binをsedで(!)書き換える:
+
+    sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
