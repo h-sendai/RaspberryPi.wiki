@@ -150,7 +150,8 @@ dnsmasqを起動:
 
 TFTPサーバー用コンテンツ。/var/tftpboot/12345678 (12345678はRaspberry Piの
 シリアル番号)とディレクトリを作って/boot以下のファイルをコピー。ただし
-bootcode.binはTFTPサーバールートディレクトリ直下に置く:
+bootcode.binはTFTPサーバールートディレクトリ直下に置く(RPi 4から不要に
+なったがRPi 3およびそれ以前では必要):
 
     /var/tftpboot/bootcode.bin
                  /12345678/COPYING.linux
