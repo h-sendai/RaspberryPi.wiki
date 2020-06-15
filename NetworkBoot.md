@@ -97,9 +97,10 @@ dnsmasqプロセスがあることがわかる。
 PID 3252が/etc/dnsmasq.confあるいは/etc/dnsmasq.d/*.confを使うdnsmasqプロセス。
 
 dnsmasqの設定ファイルは/etc/dnsmasq.conf。あるいは/etc/dnsmasq.d/においた*.confファイル。
-Raspberry Piのネットワークブートに使う設定ファイルはSL6、7とでpxe-serviceの行が違っている
+Raspberry Piのネットワークブートに使う設定ファイルはSL6、7とでpxe-serviceの行が違っている。
 
-    # SL 7, CentOS 8
+SL 7, CentOS 8用
+
     port=0
     bogus-priv
     interface=enp2s0
@@ -110,7 +111,8 @@ Raspberry Piのネットワークブートに使う設定ファイルはSL6、7�
     log-dhcp
     dhcp-host=00:01:02:03:04:05,192.168.10.10,infinite
     
-    # SL 6
+SL 6用
+
     port=0
     bogus-priv
     interface=enp2s0
