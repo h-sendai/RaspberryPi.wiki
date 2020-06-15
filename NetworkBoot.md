@@ -326,3 +326,7 @@ https://github.com/raspberrypi/linux/issues/3092#issuecomment-589981998
 となることを確認して、bootcode.binをsedで(!)書き換える:
 
     sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
+
+RPi 4Bの場合はfirmwareがEEPROMに載っているのでEEPROM上の
+設定ファイルを書き換える。
+[[RasPi4-Bootloader]]を参照。
