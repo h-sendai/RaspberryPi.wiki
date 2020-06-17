@@ -74,6 +74,10 @@ ddでイメージを書いたあと /boot パーティションをマウント�
 から init=/usr/lib/raspi-config/init_resize.sh を削除しておく。
 https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand-filesystem-during-first-boot
 
+あるいはネットワークブートのためにimgファイルからファイルをぬきだして
+起動したのでcmdline.txtにinit=の記述がない場合には
+/etc/init.d/resize2fs_onceファイルを消す。
+
 ### 起動
 
 配布イメージを書いたらRaspberry Piにつけて起動する。初回起動時には、自動でSDカード上の
