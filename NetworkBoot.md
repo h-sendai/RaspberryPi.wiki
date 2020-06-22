@@ -262,6 +262,17 @@ RasPi 3 - CentreCOM GS 908TPL - CentreCOM GS 908XL V2 - Server だとOK。
 SDカードからRaspbianを起動させるGS908XL V2と普通につながる。ネットワークブートのときだけ
 最初のパケットが出ない。理由は不明。
 
+- CentreCOM GS 908XL V2 (フラッドモード機能付き)でのネットワークブートについて
+2020-05-27-raspios-buster-lite-armhf.imgで確認してみた。いずれも
+vcgencmd versionで
+May 11 2020 18:59:41
+Copyright (c) 2012 Broadcom
+version 21bfdeee3a6ea823e2113b983390acd1eec8edfb (clean) (release) (start)
+とでてくる状態で試して、ブートOK: Raspberry Pi 3 Model B+, 4 Model 4。
+ブートしない: Raspberry Pi 3 Model B (plusなし)。ブートしない状況は
+以前と変わらず、スイッチのLEDは消灯から点灯に変化するが
+サーバー側tcpdumpでキャプチャするとパケットがきていない状態。
+
 ## 組織内DHCPサーバーがすでにある場合
 
 IPアドレス、ネットマスクなどを割り当ててくれるDHCPがすでにあるLAN内でも
