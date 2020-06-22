@@ -46,6 +46,25 @@ zipファイルをダウンロード。zipを展開。
     -hda raspbian/2020-02-13-raspbian-buster-lite.img \
     -net nic -net user,hostfwd=tcp::5022-:22
 
+上の起動方法だとC-cを押すとQEMUが終了してしまって起動したOS側に
+C-cを送ることはできない。-serial stdioを使うのを止めて-nographic
+を使うといいかもしれない:
+
+#!/bin/sh
+
+qemu-system-arm \
+-kernel qemu-rpi-kernel/kernel-qemu-4.19.50-buster \
+-cpu arm1176 \
+-M versatilepb \
+-dtb qemu-rpi-kernel/versatile-pb.dtb \
+-m 256 \
+-no-reboot \
+-append 'root=/dev/sda2 panic=1' \
+-hda raspbian/2020-02-13-raspbian-buster-lite.img \
+-nographic \
+-net nic -net user,hostfwd=tcp::5022-:22
+
+
 これで次のようなディレクトリ構造になる。
 
     |-- qemu-rpi-kernel
