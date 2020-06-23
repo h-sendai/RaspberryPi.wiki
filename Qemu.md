@@ -41,29 +41,45 @@ zipファイルをダウンロード。zipを展開。
     -dtb qemu-rpi-kernel/versatile-pb.dtb \
     -m 256 \
     -no-reboot \
+    -nographic \
+    -append 'root=/dev/sda2 panic=1' \
+    -drive file=raspbian/2020-05-27-raspios-buster-lite-armhf.img,index=0,media=disk,format=raw \
+    -net nic -net user,hostfwd=tcp::5022-:22
+
+QEMUを終了させるにはguest OS内でpowerdownで終了させるか、
+C-a xを押してQEMUを終了させる。
+
+下のように-nographicではない-serial stdioで起動するとC-cを押すと
+guest OSに伝わるかわりに、QEMU自体が終了する(あまりうれしくない)。
+
+    #!/bin/sh
+
+    qemu-system-arm \
+    -kernel qemu-rpi-kernel/kernel-qemu-4.19.50-buster \
+    -cpu arm1176 \
+    -M versatilepb \
+    -dtb qemu-rpi-kernel/versatile-pb.dtb \
+    -m 256 \
+    -no-reboot \
     -serial stdio \
     -append 'root=/dev/sda2 panic=1' \
     -hda raspbian/2020-02-13-raspbian-buster-lite.img \
     -net nic -net user,hostfwd=tcp::5022-:22
 
-上の起動方法だとC-cを押すとQEMUが終了してしまって起動したOS側に
-C-cを送ることはできない。-serial stdioを使うのを止めて-nographic
-を使うといいかもしれない:
+-driveのかわりに
+-hda raspbian/2020-02-13-raspbian-buster-lite.img
+とすることも可能だが、これを使うと
 
-#!/bin/sh
+> WARNING: Image format was not specified for
+> 'raspbian/2020-05-27-raspios-buster-lite-armhf.img' and
+> probing guessed raw.
+>
+> Automatically detecting the format is dangerous for raw
+> images, write operations on block 0 will be restricted.
+> Specify the 'raw' format explicitly to remove the
+> restrictions.
 
-qemu-system-arm \
--kernel qemu-rpi-kernel/kernel-qemu-4.19.50-buster \
--cpu arm1176 \
--M versatilepb \
--dtb qemu-rpi-kernel/versatile-pb.dtb \
--m 256 \
--no-reboot \
--append 'root=/dev/sda2 panic=1' \
--hda raspbian/2020-02-13-raspbian-buster-lite.img \
--nographic \
--net nic -net user,hostfwd=tcp::5022-:22
-
+という警告がでる。
 
 これで次のようなディレクトリ構造になる。
 
