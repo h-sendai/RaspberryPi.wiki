@@ -38,7 +38,7 @@ zipファイルをダウンロード。zipを展開。
     -kernel qemu-rpi-kernel/kernel-qemu-4.19.50-buster \
     -cpu arm1176 \
     -M versatilepb \
-    -dtb qemu-rpi-kernel/versatile-pb.dtb \
+    -dtb qemu-rpi-kernel/versatile-pb-buster.dtb \
     -m 256 \
     -no-reboot \
     -nographic \
@@ -58,7 +58,7 @@ guest OSに伝わるかわりに、QEMU自体が終了する(あまりうれし�
     -kernel qemu-rpi-kernel/kernel-qemu-4.19.50-buster \
     -cpu arm1176 \
     -M versatilepb \
-    -dtb qemu-rpi-kernel/versatile-pb.dtb \
+    -dtb qemu-rpi-kernel/versatile-pb-buster.dtb \
     -m 256 \
     -no-reboot \
     -serial stdio \
