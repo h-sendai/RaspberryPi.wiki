@@ -27,15 +27,16 @@ kpartx -a 2020-05-27-raspios-buster-lite-armhf.imgすると
     # kpartx -a 2020-05-27-raspios-buster-lite-armhf.img
     # mount -o ro /dev/mapper/loop0p1 /mnt1
     # mount -o ro /dev/mapper/loop0p2 /mnt2
-    # umount /mnt1
-    # umount /mnt2
-    # kpartx -d 2020-05-27-raspios-buster-lite-armhf.img
 
-コピーするディレクトリを作りコピーする。
+コピーするディレクトリを作りコピーする。コピーが終わったらumount、
+kpartx -dする。
 
     # mkdir raspberry-pi-os
     # rsync -a /mnt2/ raspberry-pi-os/
     # rsync -a /mnt1/ raspberry-pi-os/boot
+    # umount /mnt1
+    # umount /mnt2
+    # kpartx -d 2020-05-27-raspios-buster-lite-armhf.img
 
 rsyncではなくcp -prでもよいかと思う。
 
