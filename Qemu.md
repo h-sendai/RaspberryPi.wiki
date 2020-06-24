@@ -167,6 +167,9 @@ https://wiki.archlinux.org/index.php/QEMU#User-mode_networking
 
     root@raspberrypi:/home/pi# resize2fs /dev/sda2
 
+この方法でディスクイメージを大きくしたあと、起動して
+apt update; apt upgradeでアップデートすることができる。
+
 ## ToDo
 
 - Raspbian入出力がでている端末でC-cを叩くとqemu自体が終了する(Raspbian側に
