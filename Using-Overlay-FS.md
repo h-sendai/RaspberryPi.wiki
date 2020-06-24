@@ -1,4 +1,4 @@
-# Overlay FSの利用
+# Overlay File Systemの利用
 
 複数のRaspberry Pi (RPi)をネットワークブートさせることを考える。
 配布されているRaspberry Pi OSの設定ファイルを書き換えなければ
