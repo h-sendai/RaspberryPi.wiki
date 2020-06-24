@@ -18,6 +18,23 @@ RPi 3 Model B+ (eeffgghh)、RPi 4 Model B (iijjkkll)を使用。カッコ内は
 
 ## 配布ディスクrawイメージからファイルを取り出す
 
+http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/raspios_lite_armhf-2020-05-28/2020-05-27-raspios-buster-lite-armhf.zip をダウンロードし、unzipして
+2020-05-27-raspios-buster-lite-armhf.imgを取り出す。
+kpartx -a 2020-05-27-raspios-buster-lite-armhf.imgすると
+/dev/mapper/loop0p1 (/boot)、/dev/mapper/loop0p2 (/)ができるので
+それぞれ適当な場所にマウントする。
+
+    # mount -o ro /dev/mapper/loop0p1 /mnt1
+    # mount -o ro /dev/mapper/loop0p2 /mnt2
+
+コピーするディレクトリを作りコピーする。
+
+    # mkdir raspberry-pi-os
+    # rsync -a /mnt2/ raspberry-pi-os/
+    # rsync -a /mnt1/ raspberry-pi-os/boot
+
+rsyncではなくcp -prでもよいかと思う。
+
 ## overlay fsの構成
 
 - lowerdirはsite-common:raspberry-pi-osとし、各RPi共通なものは
