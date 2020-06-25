@@ -11,8 +11,8 @@
 
 - サーバーはCentOS 8.2。
 - ネットワークは192.168.10.0/24を使用。
-- ネットワークブートするRPiは3台で、RPi 3 Model B (aabbccdd)、
-RPi 3 Model B+ (eeffgghh)、RPi 4 Model B (iijjkkll)を使用。カッコ内は
+- ネットワークブートするRPiは3台で、RPi 3 Model B (a0000000)、
+RPi 3 Model B+ (b0000000)、RPi 4 Model B (c0000000)を使用。カッコ内は
 シリアルナンバー。
 - 使用ネットワークスイッチはCentreCOM 908TPL。
 
@@ -68,5 +68,59 @@ git clone https://github.com/h-sendai/RaspberryPi.git で取得できる。
 - [ブートディレクトリ umount umount.boot](../blob/master/var/tftpboot/umount.boot)
 - [ルートディレクトリ umount umount.nfsroot](../blob/master/var/tftpboot/umount.nfsroot)
 
+実行すると
+シリアルナンバーごとのstart_x.elf、cmdline.txtなどがあるディレクトリ:
+a0000000、b0000000、c0000000
+(各RPiはtftpでこのディレクトリからカーネル、cmdline.txtその他を取得する)、
+およびNFS root用ディレクトリ
+nfsroot-a0000000、nfsroot-b0000000、nfsroot-c0000000
+およびその他overlayfsに必要なworkdirなどがなければ作り、
+a0000000, nfsroot-a0000000などにoverlayマウントされる。
+
+a0000000/cmdline.txtをネットワークブート用に編集する。ほかも同様。
+例: (長いので途中でおりかえしいるが実際には1行で書く)
+
+    console=tty1 console=serial0,115200 root=/dev/nfs nfsroot=192.168.10.201:/nfsroot-a0000000,vers=4.1,
+    proto=tcp rw ip=dhcp elevator=deadline rootwait rootfstype=nfs
+
+nfsroot=192.168.10.201:/nfsroot-a0000000はNFSv4でマウントするときの書きかた。
+
+site-commonに各RPiで共通に使うファイルを置くときにはumount.nfsrootでumount
+してから行う。
+
+例:
+
+    site-common
+    `-- etc
+        |-- fstab
+        |-- group
+        |-- localtime -> ../usr/share/zoneinfo/Asia/Tokyo
+        |-- passwd
+        |-- shadow
+        `-- systemd
+            `-- timesyncd.conf
+
+再びmount.boot、mount.nfsrootを実行し、各マシンごとの設定を
+nfroot.a0000000/etc/hostnameなどに書く。
+
 ## サーバー側/etc/exports
 
+上記cmdline.txtのようにNFSv4でNFS mountする場合には/etc/exportsに下記のように
+それぞれでfsidを付ける必要がある。
+
+    /var/tftpboot/                 192.168.10.0/24(rw,no_root_squash,fsid=0)
+    /var/tftpboot/nfsroot-a0000000 192.168.10.0/24(rw,no_root_squash,fsid=1)
+    /var/tftpboot/nfsroot-b0000000 192.168.10.0/24(rw,no_root_squash,fsid=2)
+    /var/tftpboot/nfsroot-c0000000 192.168.10.0/24(rw,no_root_squash,fsid=3)
+
+後半3行のfsid={1,2,3}がないとクライアントが
+
+    mount -t nfs -o vers=4.1 remote:/nfsroot-a0000000 /mnt1
+    mount -t nfs -o vers=4.1 remote:/nfsroot-b0000000 /mnt2
+    
+NFSすると
+mount ... /nfsroot-a0000000したときとmount ... /nfsroot-b0000000としたときと
+同一のものがマウントされてしまう。journalctlで以下のログが残っている:
+
+> rpc.mountd[5821]: /var/tftpboot/nfsroot-a0000000 and /var/tftpboot/nfsroot-b0000000
+> have same filehandle for 192.168.10.0/24, using first
