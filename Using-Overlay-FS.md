@@ -59,7 +59,9 @@ site-commonに書く(例: /etc/systemd/systemd-timesyncd.confのNTPサーバー�
 
 ## mountコマンド
 
-ディレクトリ作成用シェルスクリプトを作った
+ディレクトリ作成用シェルスクリプトを作った。githubリポジトリファイルの
+ほうにおいたので
+git clone https://github.com/h-sendai/RaspberryPi.git で取得できる。
 
 - [ブートディレクトリ用 mount.boot](../blob/master/var/tftpboot/mount.boot)
 - [ルートディレクトリ用 mount.nfsroot](../blob/master/var/tftpboot/mount.nfsroot)
