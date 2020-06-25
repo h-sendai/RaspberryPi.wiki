@@ -61,10 +61,10 @@ site-commonに書く(例: /etc/systemd/systemd-timesyncd.confのNTPサーバー�
 
 ディレクトリ作成用シェルスクリプトを作った
 
-- [ブートディレクトリ用 mount.boot](../blob/master/mount.boot)
-- [ルートディレクトリ用 mount.nfsroot](../blob/master/mount.nfsroot)
-- [ブートディレクトリ umount umount.boot](../blob/master/umount.boot)
-- [ルートディレクトリ umount umount.nfsroot](../blob/master/umount.nfsroot)
+- [ブートディレクトリ用 mount.boot](../blob/master/var/tftpboot/mount.boot)
+- [ルートディレクトリ用 mount.nfsroot](../blob/master/var/tftpboot/mount.nfsroot)
+- [ブートディレクトリ umount umount.boot](../blob/master/var/tftpboot/umount.boot)
+- [ルートディレクトリ umount umount.nfsroot](../blob/master/var/tftpboot/umount.nfsroot)
 
 ## サーバー側/etc/exports
 
