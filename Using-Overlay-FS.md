@@ -16,6 +16,8 @@ RPi 3 Model B+ (eeffgghh)、RPi 4 Model B (iijjkkll)を使用。カッコ内は
 シリアルナンバー。
 - 使用ネットワークスイッチはCentreCOM 908TPL。
 
+## サーバー側ディレクトリ構成
+
 ## 配布ディスクrawイメージからファイルを取り出す
 
 http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/raspios_lite_armhf-2020-05-28/2020-05-27-raspios-buster-lite-armhf.zip をダウンロードし、unzipして
@@ -40,15 +42,29 @@ kpartx -dする。
 
 rsyncではなくcp -prでもよいかと思う。
 
+## 方針
+
+- 各RPiごとにNFS Rootを用意する。
+- NFS RootにはRaspberry Pi OS全部を置くことにする。
+- Raspberry Pi OS全体をコピーし、これを一番下のlowerdirにする。
+- その上にlowerdirを作り、RPi共通設定はそこに置く。
+- 各RPi用mergedディレクトリを作りそれをNFS exportする。
+
 ## overlay fsの構成
 
 - lowerdirはsite-common:raspberry-pi-osとし、各RPi共通なものは
 site-commonに書く(例: /etc/systemd/systemd-timesyncd.confのNTPサーバーの
 指定。/etc/localtimeの向き先。場合によっては/etc/{passwd,group,shadow}。
-
 - upperには各RPiで変更するファイルを書く(例: /etc/hostname)
 
 ## mountコマンド
+
+ディレクトリ作成用シェルスクリプトを作った
+
+- [ブートディレクトリ用 mount.boot](../blob/master/mount.boot)
+- [ルートディレクトリ用 mount.nfsroot](../blob/master/mount.nfsroot)
+- [ブートディレクトリ umount umount.boot](../blob/master/umount.boot)
+- [ルートディレクトリ umount umount.nfsroot](../blob/master/umount.nfsroot)
 
 ## サーバー側/etc/exports
 
