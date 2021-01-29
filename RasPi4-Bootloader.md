@@ -125,3 +125,8 @@ Choose OS -> Misc utility images -> Raspberry Pi EEPROM boot recoveryと進む
 と書いてある。
 できたSDカードをRPi 4にさして電源をいれる。
 書き換えが終了するとHDMIディスプレイが緑色を表示し、緑LEDが点滅すると書いてある。
+
+Raspberry Pi Imagerは
+https://www.raspberrypi.org/software/にWindows用、macOS用、Ubuntu用のがある。
+raspi自身でも
+apt install rpi-imagerで使えるようになるらしい。
