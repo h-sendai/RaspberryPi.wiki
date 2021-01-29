@@ -116,3 +116,12 @@ pieeprom-new.binが作られたファームウェアファイル。
 
 変になってしまった場合はdownloadページからrecoveryイメージをダウンロードし
 SDカードに書き、そのSDカードから起動する。やったことはない。
+
+イメージのダウンロードは以前はあったような気がしたんだが、いまは
+みつからない。
+https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md
+にはRaspberry Pi Imagerを使うのが簡単でこれを起動して
+Choose OS -> Misc utility images -> Raspberry Pi EEPROM boot recoveryと進む
+と書いてある。
+できたSDカードをRPi 4にさして電源をいれる。
+書き換えが終了するとHDMIディスプレイが緑色を表示し、緑LEDが点滅すると書いてある。
