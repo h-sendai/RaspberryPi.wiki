@@ -247,6 +247,19 @@ IPv6を無効化するには/etc/sysctl.d/local.confファイルを作って
 sudo raspi-configを起動して、5 Interface Options →
 P6 Serial Enable/Disable shell and kernel messages on the serial connection
 を選択し、Yesで有効化する。リブートが必要。
+これでやるのが確実だがたぶん中身は
+```
+/boot/config.txt
+[all]
+enable_uart=1 (これを追加)
+
+/boot/cmdline.txt
+console=serial0,115200 console=tty1
+のうち最初のconsole=serial0,115200が追加される
+```
+と変更される(ような気がするが)。
+
+ハードウェア接続は
 <a href="wiki/images/raspi-serial-console.jpg">写真</a>
 のように接続。受信側ではcu, kermit, screenなどを使って115200 bpsで
 接続する。rootでログイン可能。
