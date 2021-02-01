@@ -44,7 +44,7 @@ aptコマンドを使うとファームウェアファイルも他のパッケ�
 
     apt update
     apt upgrade
-    apt upgrade-full
+    apt full-upgrade
     (reboot)
 
 beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
