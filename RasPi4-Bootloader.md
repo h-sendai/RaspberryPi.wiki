@@ -121,8 +121,15 @@ https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloade
 - 0x5 BCM-USB mass storage
 - 0xf start again with the first boot order field
 
-(例) まずSD cardからのブートを試みて、
+(例1) まずSD cardからのブートを試みて、
 だめならネットワークブート に切り替える場合は0x21とセットする。
+
+(例2) 
+BOOT_ORDERを0x41に書き換え、
+USBメモリにRaspberry Pi OS imageをddで書いてそれをRPi 4に接続し、SDカードなしの
+状態で起動するとSDカードと同様にUSBメモリから起動する。
+最終手段としてSDカードから起動というのを残しておくために0x41と最後の桁に
+1を書いておく。
 
 ## リカバリ
 
