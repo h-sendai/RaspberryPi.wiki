@@ -25,17 +25,76 @@ Raspberry Pi財団のドキュメント:
 
     sudo vcgencmd bootloader_config
 
-## 変更方法
+## ファームウェアの更新
 
-ブートローダー設定値はファームウェア内に組み込まれているので
-変更するには
+aptコマンドを使うとファームウェアファイルも他のパッケージとともにダウンロードされ、
+最新リリース版がEEPROMに書き込まれる。
 
-1. ファームウェアから設定値をとりだす
-2. 設定値を変更する
-3. 変更した設定値をもとにファームウェアファイルを作る
-4. ファームウェアファイルをEEPROMに書く
+    apt update
+    apt upgrade
+    apt full-upgrade
+    (reboot)
 
-という順で作業する。
+beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
+ディレクトリにある。日付の新しいものをコピーして作業を行う。
+
+## ブートローダー設定値の変更
+
+ブートローダー設定値(ブートに使うメディアの優先順位など)は
+ファームウェア内に組み込まれている。変更するには
+``rpi-eeprom-config --edit``コマンドを使う。
+
+    sudo rpi-eeprom-config --edit
+
+実行するとnanoが起動し設定値を編集できる。セーブしてリブートすると
+変更結果が反映される。
+設定可能な値は
+https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md
+に書かれている。
+
+nanoを抜けたあとの例:
+
+```
+Updating bootloader EEPROM
+ image: /lib/firmware/raspberrypi/bootloader/default/pieeprom-2020-09-03.bin
+config_src: vcgencmd bootloader_config
+config: /tmp/tmpzb6q2kk7/boot.conf
+################################################################################
+[all]
+BOOT_UART=1
+WAKE_ON_GPIO=1
+POWER_OFF_ON_HALT=0
+DHCP_TIMEOUT=45000
+DHCP_REQ_TIMEOUT=4000
+TFTP_FILE_TIMEOUT=30000
+TFTP_IP=
+TFTP_PREFIX=0
+BOOT_ORDER=0x21
+SD_BOOT_MAX_RETRIES=3
+NET_BOOT_MAX_RETRIES=5
+[none]
+FREEZE_VERSION=0
+
+
+################################################################################
+
+*** To cancel this update run 'sudo rpi-eeprom-update -r' ***
+
+BCM2711 detected
+Dedicated VL805 EEPROM detected
+*** INSTALLING /tmp/tmpzb6q2kk7/pieeprom.upd  ***
+BOOTFS /boot
+EEPROM update pending. Please reboot to apply the update.
+```
+
+nanoを抜けたあと更新をやめるには上のメッセージにあるように
+
+```
+sudo rpi-eeprom-update -r
+```
+
+を実行する。
+
 
 ### ファームウェアの準備
 
@@ -49,32 +108,6 @@ aptコマンドを使うとファームウェアファイルも他のパッケ�
 
 beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
 ディレクトリにある。日付の新しいものをコピーして作業を行う。
-
-### 設定値の取り出し
-
-    mkdir eeprom (作業ディレクトリの作成、移動)
-    cd eeprom
-    cp /lib/firmware/raspberrypi/bootloader/beta/pieeprom-2020-01-17.bin pieeprom.bin
-    rpi-eeprom-config pieeprom.bin > bootconf.txt
-
-これで設定値が書かれたファイルbootconf.txtができる。これを編集する。
-
-デフォルトでは以下のようなbootconf.txtになっている。
-
-    [all]
-    BOOT_UART=0
-    WAKE_ON_GPIO=1
-    POWER_OFF_ON_HALT=0
-    DHCP_TIMEOUT=45000
-    DHCP_REQ_TIMEOUT=4000
-    TFTP_FILE_TIMEOUT=30000
-    TFTP_IP=
-    TFTP_PREFIX=0
-    BOOT_ORDER=0x1
-    SD_BOOT_MAX_RETRIES=3
-    NET_BOOT_MAX_RETRIES=5
-    [none]
-    FREEZE_VERSION=0
 
 ### 設定値の変更
 
@@ -134,3 +167,42 @@ Raspberry Pi Imagerは
 https://www.raspberrypi.org/software/にWindows用、macOS用、Ubuntu用のがある。
 raspi自身でも
 apt install rpi-imagerで使えるようになるらしい。
+
+### 設定値の取り出し
+
+変更するには
+
+1. ファームウェアから設定値をとりだす
+2. 設定値を変更する
+3. 変更した設定値をもとにファームウェアファイルを作る
+4. ファームウェアファイルをEEPROMに書く
+
+という順で作業する。
+
+これは古い方法で、rpi-eeprom-configコマンドができたので
+いまはこの方法を使う必要はない。
+
+    mkdir eeprom (作業ディレクトリの作成、移動)
+    cd eeprom
+    cp /lib/firmware/raspberrypi/bootloader/beta/pieeprom-2020-01-17.bin pieeprom.bin
+    rpi-eeprom-config pieeprom.bin > bootconf.txt
+
+これで設定値が書かれたファイルbootconf.txtができる。これを編集する。
+
+デフォルトでは以下のようなbootconf.txtになっている。
+
+    [all]
+    BOOT_UART=0
+    WAKE_ON_GPIO=1
+    POWER_OFF_ON_HALT=0
+    DHCP_TIMEOUT=45000
+    DHCP_REQ_TIMEOUT=4000
+    TFTP_FILE_TIMEOUT=30000
+    TFTP_IP=
+    TFTP_PREFIX=0
+    BOOT_ORDER=0x1
+    SD_BOOT_MAX_RETRIES=3
+    NET_BOOT_MAX_RETRIES=5
+    [none]
+    FREEZE_VERSION=0
+
