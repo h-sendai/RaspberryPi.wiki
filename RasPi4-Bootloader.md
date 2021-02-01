@@ -97,59 +97,32 @@ sudo rpi-eeprom-update -r
 
 を実行する。
 
+## 設定値の例
 
-### ファームウェアの準備
-
-aptコマンドを使うとファームウェアファイルも他のパッケージとともにダウンロードされ、
-最新リリース版がEEPROMに書き込まれる。
-
-    apt update
-    apt upgrade
-    apt full-upgrade
-    (reboot)
-
-beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
-ディレクトリにある。日付の新しいものをコピーして作業を行う。
-
-### 設定値の変更
-
-以下の値を変更して動作を確認した。
-他の利用可能な値は
+設定可能な値は
 https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md
 に書いてある。
 
-#### BOOT_UART
+### BOOT_UART
 
 1ならブート時にデバッグ出力がGPIO 14 15のUARTにでる。
 デフォルト値は0。
 
-#### BOOT_ORDER
+### BOOT_ORDER
+
+デフォルト値は0xf41 (SDカード、USB mass storageの順に無限回試みる)。
+ビットマップではなくて最大8桁の整数。右側(位がちいさいほう)が有線。
 
 - 0x0 NONE
 - 0x1 SD card
 - 0x2 Network
+- 0x3 RPIBOOT
+- 0x4 USB mass storage
+- 0x5 BCM-USB mass storage
+- 0xf start again with the first boot order field
 
-デフォルト値は0x1 (SD card)。
-
-下位ビットが優先されるので まずSD cardからのブートを試みて、
+(例) まずSD cardからのブートを試みて、
 だめならネットワークブート に切り替える場合は0x21とセットする。
-
-### ファームウェアファイルの作成
-
-次のコマンドでファームウェアファイルを作る。
-pieeprom-new.binが作られたファームウェアファイル。
-
-    rpi-eeprom-config --out pieeprom-new.bin --config bootconf.txt pieeprom.bin
-
-### EEPROMに書く
-
-次のコマンドでEEPROMに書く。
-
-    # sudo rpi-eeprom-update -d -f ./pieeprom-new.bin
-    BCM2711 detected
-    *** INSTALLING ./pieeprom-new.bin  ***
-    EEPROM update pending. Please reboot to apply the update.
-    # sudo reboot
 
 ## リカバリ
 
@@ -170,6 +143,26 @@ https://www.raspberrypi.org/software/にWindows用、macOS用、Ubuntu用のが�
 raspi自身でも
 apt install rpi-imagerで使えるようになるらしい。
 
+## 以下以前の方法
+
+### ファームウェアファイルの作成
+
+次のコマンドでファームウェアファイルを作る。
+pieeprom-new.binが作られたファームウェアファイル。
+
+    rpi-eeprom-config --out pieeprom-new.bin --config bootconf.txt pieeprom.bin
+
+### EEPROMに書く
+
+次のコマンドでEEPROMに書く。
+
+    # sudo rpi-eeprom-update -d -f ./pieeprom-new.bin
+    BCM2711 detected
+    *** INSTALLING ./pieeprom-new.bin  ***
+    EEPROM update pending. Please reboot to apply the update.
+    # sudo reboot
+
+
 ### 設定値の取り出し
 
 変更するには
@@ -180,9 +173,6 @@ apt install rpi-imagerで使えるようになるらしい。
 4. ファームウェアファイルをEEPROMに書く
 
 という順で作業する。
-
-これは古い方法で、rpi-eeprom-configコマンドができたので
-いまはこの方法を使う必要はない。
 
     mkdir eeprom (作業ディレクトリの作成、移動)
     cd eeprom
