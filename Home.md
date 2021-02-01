@@ -186,7 +186,7 @@ apt-getコマンドを使ってソフトウェアのアップデートを行う�
 
     % sudo -s
     root# export http_proxy='http://proxy.server:80/'
-
+    root# export https_proxy=$http_proxy (ついで。https proxyサーバーはport 80でよい)    
     root# apt-get update
     root# apt-get upgrade
 
