@@ -37,8 +37,14 @@ aptコマンドを使うとファームウェアファイルも他のパッケ�
     apt full-upgrade
     (reboot)
 
-beta版ファームウェアファイルは /lib/firmware/raspberrypi/bootloader/beta/
-ディレクトリにある。日付の新しいものをコピーして作業を行う。
+ファームウェアファイルは
+/lib/firmware/raspberrypi/bootloader/
+以下にバージョン毎にある。
+```
+critical/ == default/: 最新の工場出荷バージョン
+latest/   == stable/ : 最新の安定バージョン
+```
+https://akkiesoft.hatenablog.jp/entry/20200904/1599230508
 
 ## ブートローダー設定値の変更
 
