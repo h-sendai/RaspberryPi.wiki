@@ -24,6 +24,8 @@ Raspberry Pi財団のドキュメント:
 現在のブートローダー設定値は下のコマンドで取得できる：
 
     sudo vcgencmd bootloader_config
+    あるいは
+    sudo rpm-eeprom-config
 
 ## ファームウェアの更新
 
