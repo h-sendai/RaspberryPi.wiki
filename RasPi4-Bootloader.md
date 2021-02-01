@@ -15,11 +15,15 @@ Raspberry Pi財団のドキュメント:
 - https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md
 - https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md
 
-## 設定値の取得
+## ブートローダーバージョン、設定値の取得
+
+現在のブートローダーのバージョンは下のコマンドで取得できる:
+
+    sudo vcgencmd bootloader_version
 
 現在のブートローダー設定値は下のコマンドで取得できる：
 
-     sudo vcgencmd bootloader_config
+    sudo vcgencmd bootloader_config
 
 ## 変更方法
 
