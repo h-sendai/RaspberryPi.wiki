@@ -17,6 +17,7 @@ https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md
 apt update
 apt upgrade
 apt full-upgrade
+reboot
 ```
 
 ### RPi 3B+
