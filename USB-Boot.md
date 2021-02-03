@@ -31,6 +31,8 @@ One-time Programmable (OTP)メモリの書き換えが必要。
 
 ## ストレージの用意
 
+### SDカードをコピーする例
+
 https://www.raspi.jp/2016/08/rpi3-and-pidrive-usbboot/ を見た。
 
 SDカードからブート、USB機器を接続しファイルシステムを作成、
@@ -57,4 +59,15 @@ rsync -ax / /boot /mnt
 USBストレージのものに変更する。blkid /dev/sda1、
 blkid /dev/sda2でPARTUUIDが取得できる。
 ```
+
+### Rasbpberry Pi OSイメージファイルから起動
+
+USBメモリに2021-01-11-raspios-buster-armhf-lite.imgを
+```
+pv 2021-01-11-raspios-buster-armhf-lite.img | dd of=/dev/sdg bs=1M iflag=fullblock oflag=direct conv=fsync
+```
+で書いて(pvコマンドはddの進捗状況がわかるようにするために使った)
+SDカードをぬいたRaspberry Pi 3B+に接続しブートしてみた。
+SDカード同様、最初のブートでディスク領域をメディアいっぱいに広げ、
+自動でリブートした。
 
