@@ -144,12 +144,68 @@ SDカードに書き、そのSDカードから起動する。やったことは�
 
 イメージのダウンロードは以前はあったような気がしたんだが、いまは
 みつからない。
+
 https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md
 にはRaspberry Pi Imagerを使うのが簡単でこれを起動して
 Choose OS -> Misc utility images -> Raspberry Pi EEPROM boot recoveryと進む
 と書いてある。
 できたSDカードをRPi 4にさして電源をいれる。
 書き換えが終了するとHDMIディスプレイが緑色を表示し、緑LEDが点滅すると書いてある。
+
+Windows用のRaspberry Pi Imagerをダウンロードして試してみた。
+SDカードを選択するところではUSBメモリを選択することもできた。
+recovery用のを選択して作ってみるとUSBメモリ上に以下の内容のものができた。
+
+```
+# fdisk -l /dev/sdg
+Disk /dev/sdg: 3.7 GiB, 4003463168 bytes, 7819264 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xff2d76e2
+Device     Boot Start     End Sectors  Size Id Type
+/dev/sdg1         128 7819263 7819136  3.7G  c W95 FAT32 (LBA)
+
+# ls -l /mnt
+total 720
+-rwxr-xr-x. 1 root root   1029 Aug 13 02:51 README.txt*
+-rwxr-xr-x. 1 root root 524288 Sep  8 02:41 pieeprom.bin*
+-rwxr-xr-x. 1 root root     79 Sep  8 02:42 pieeprom.sig*
+-rwxr-xr-x. 1 root root  98196 Sep  8 02:41 recovery.bin*
+-rwxr-xr-x. 1 root root  99224 Sep  8 02:42 vl805.bin*
+-rwxr-xr-x. 1 root root     76 Aug 13 02:46 vl805.sig*
+
+# cat /mnt/README.txt
+Raspberry Pi 4 EEPROM bootloader rescue image
+*********************************************
+
+The Raspberry Pi4 has a small EEPROM used to store the bootloader.
+
+This rescue image reverts the bootloader EEPROM to factory default settings.
+
+This rescue image also updates the USB 3.0 (VL805) firmware to the latest
+version (138a1) with better full-speed Isochronous endpoint support.
+
+To re-flash the EEPROM(s)
+
+1. Unzip the contents of this zip file to a blank FAT formatted SD-SDCARD.
+2. Power off the Raspberry Pi
+3. Insert the sd-card.
+4. Power on Raspberry Pi
+5. Wait at least 10 seconds.
+
+This easiest method for creating and formatting the SD-CARD is to use the
+Raspberry Pi Imager from https://raspberrypi.org/downloads
+
+If successful, the green LED light will blink rapidly (forever), otherwise
+an error pattern will be displayed.
+
+If a HDMI display is attached then screen will display green for success
+or red if failure a failure occurs.
+
+N.B. This image is not a bootloader it simply replaces the on-board bootloader.
+```
 
 Raspberry Pi Imagerは
 https://www.raspberrypi.org/software/にWindows用、macOS用、Ubuntu用のがある。
