@@ -5,7 +5,8 @@
 * [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/)
     * [Setup](https://www.raspberrypi.org/documentation/setup/)
     * [Installation](https://www.raspberrypi.org/documentation/installation/)
-
+    * [BootMode](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/README.md)
+    
 ## Raspbianをセットするときのメモ
 
 以下Scientific LinuxをSLと書く。CentOSでもSLと同様のコマンドが使える。
