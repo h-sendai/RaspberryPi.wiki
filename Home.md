@@ -258,7 +258,18 @@ enable_uart=1 (これを追加)
 console=serial0,115200 console=tty1
 のうち最初のconsole=serial0,115200が追加される
 ```
-と変更される(ような気がするが)。
+と変更される(ような気がする)。
+/boot/cmdline.txtの先頭部分は配布されているimgファイルではすでに
+```
+console=serial0,115200 console=tty1 root=PARTUUID=XXXXXXXX-YY (以下略)
+```
+となっているので/boot/config.txtに追加することのみが必要。
+systemdの起動状態をシリアルにだすにはPCのLinuxと同様あとから指定された
+``console=``がコンソールになるので
+```
+console=tty1 console=serial0,115200 (以下略)
+```
+としておく。
 
 ハードウェア接続は
 <a href="wiki/images/raspi-serial-console.jpg">写真</a>
