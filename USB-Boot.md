@@ -27,7 +27,16 @@ reboot
 ### RPi 3B, 2B v1.2
 
 One-time Programmable (OTP)メモリの書き換えが必要。
-上のURLに書いてある。
+
+```
+root# vcgencmd otp_dump | grep 17:
+17:3020000a
+```
+
+となっていればUSBブートが可能になっている。なっていない場合は
+SDカードの``/boot/config.txt``に``program_usb_boot_mode=1``を
+追加して起動する。起動後、上の``vcgencmd otp_dump``を実行して
+確認する。
 
 ## ストレージの用意
 
