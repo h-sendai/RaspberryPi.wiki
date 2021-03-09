@@ -198,6 +198,8 @@ apt-getコマンドを使ってソフトウェアのアップデートを行う�
 (デフォルトではsudoはsudoする前の環境変数をすべて引き継ぐ
 わけではないのでrootになってからhttp_proxy環境変数を
 設定する必要がある)。
+リポジトリサーバーへの名前解決はproxyサーバーで行うので
+Raspberry Pi側では名前解決できなくてもよい。
 
     % sudo -s
     root# export http_proxy='http://proxy.server:80/'
