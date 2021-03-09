@@ -167,6 +167,20 @@ static IPアドレスを付ける場合は/etc/dhcpcd.confを編集する。
 ### ホスト名の設定
 
 /etc/hostnameを編集する。
+また可能なら
+/etc/hostsの127.*.*.*以外に割り当てるIPアドレス、自分のホスト名を書いておく。
+書いておかないとsshでアクセスしたときに妙に待たされたり、sudoでrootになるときに
+妙に待たされたりする。
+/etc/hostの例:
+```
+127.0.0.1       localhost
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+
+127.0.1.1       my-host-exp0
+192.168.10.123  my-host-exp0
+```
 
 ### NTPの設定
 
