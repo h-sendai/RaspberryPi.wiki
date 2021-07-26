@@ -96,6 +96,12 @@ dnsmasqプロセスがあることがわかる。
 
 PID 3252が/etc/dnsmasq.confあるいは/etc/dnsmasq.d/*.confを使うdnsmasqプロセス。
 
+と思っていたらCentOS 7, 8でlibvirtdが動いていると/etc/dnsmasq.d/name.conf
+に書いた設定を読んでくれないようだ(libvirtdのほうのdnsmasqがポート53と67で
+起動しているような気がする。systemctl stop libvirtd、systemctl disable libvirtdして
+systemctl start dnsmasqするとOKだが共存の方法はあるのか?
+(メモ: https://kernhack.hatenablog.com/entry/2015/05/05/133203 )
+
 dnsmasqの設定ファイルは/etc/dnsmasq.conf。あるいは/etc/dnsmasq.d/においた*.confファイル。
 Raspberry Piのネットワークブートに使う設定ファイルはSL6、7とでpxe-serviceの行が違っている。
 
