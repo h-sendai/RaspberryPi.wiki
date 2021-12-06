@@ -298,6 +298,22 @@ console=tty1 console=serial0,115200 (以下略)
     4番目 (TXD 0)  (3.3V) --------------------  オレンジ
     5番目 (RXD 0)  (3.3V) --------------------  黄色
 
+## bootcode.binでearly stage UART (Pre Raspberry Pi 4B)
+
+[Raspberry Piブートモード解説文書](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)にRPi 4B以前のRPiでearly stage UARTを
+有効にする方法が書いてある。
+
+    strings bootcode.bin | grep BOOT_UART
+    BOOT_UART=0
+
+となることを確認して、bootcode.binをsedで(!)書き換える:
+
+    sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
+
+RPi 4Bの場合はfirmwareがEEPROMに載っているのでEEPROM上の
+設定ファイルを書き換える。
+[[RasPi4-Bootloader]]を参照。
+
 ### Swap 領域を増やす
 
 swap は/var/swap にファイルとして確保されている。デフォルトでは
