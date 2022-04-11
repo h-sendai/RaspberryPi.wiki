@@ -7,7 +7,7 @@
     * [Installation](https://www.raspberrypi.org/documentation/installation/)
     * [BootMode](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/README.md)
     
-## Raspbianをセットするときのメモ
+## Raspberry Pi OSをセットするときのメモ
 
 以下Scientific LinuxをSLと書く。CentOSでもSLと同様のコマンドが使える。
 
@@ -31,7 +31,7 @@
 
 ### SDイメージのダウンロード、書き込み
 
-RaspbianあるいはRaspbian Liteのイメージをダウンロードする。
+Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロードする。
 
 #### Raspberry Pi OS (2020年5月にRaspbianからRaspberry Pi OSに改名された)
 
@@ -41,7 +41,7 @@ RaspbianあるいはRaspbian Liteのイメージをダウンロードする。
 * デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
 * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
 
-#### Raspbian
+#### Raspberry Pi OS
 
 * マスターサイト: https://www.raspberrypi.org/downloads/raspbian/
 * 国内ミラー: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/
@@ -78,6 +78,26 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 あるいはネットワークブートのためにimgファイルからファイルをぬきだして
 起動したのでcmdline.txtにinit=の記述がない場合には
 /etc/init.d/resize2fs_onceファイルを消す。
+
+2022-04アップデートのアップデートでpiデフォルトユーザーとデフォルトパスワード
+が付かなくなった。
+https://www.raspberrypi.com/news/raspberry-pi-bullseye-update-april-2022/
+https://akkiesoft.hatenablog.jp/entry/20220409/1649471075
+
+最初の起動でユーザー名とパスワードを登録する画面がでるらしい。
+画面なしに起動する場合は
+Raspberry Pi Imager toolを使うときはsettingsボタンをおして、
+Advanced Optionsメニューからユーザー名とパスワードを登録する。
+Raspberry Pi Imager toolを使わないときはuserconfあるいは
+userconf.txtファイルを作ってそのなかに
+``username:encrpyted_password``
+を書いておく。encrypted_passwordはopensslを使って
+
+```
+echo 'mypassword' | openssl passwd -6 -stdin
+```
+
+で作ることができる。
 
 ### 起動
 
