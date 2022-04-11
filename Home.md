@@ -41,7 +41,7 @@ Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロー
 * デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
 * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
 
-#### Raspberry Pi OS
+#### Raspbian (旧)
 
 * マスターサイト: https://www.raspberrypi.org/downloads/raspbian/
 * 国内ミラー: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/
