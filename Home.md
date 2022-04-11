@@ -39,7 +39,9 @@ Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロー
 * 国内ミラー (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_armhf/
 * 国内ミラー (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_arm64/
 * デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
+* デスクトップありイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_arm64/images/
 * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
+* デスクトップなしイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_arm64/images/
 
 #### Raspbian (旧)
 
