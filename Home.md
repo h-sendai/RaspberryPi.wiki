@@ -79,7 +79,7 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 起動したのでcmdline.txtにinit=の記述がない場合には
 /etc/init.d/resize2fs_onceファイルを消す。
 
-2022-04アップデートのアップデートでpiデフォルトユーザーとデフォルトパスワード
+2022-04のアップデートでpiデフォルトユーザーとデフォルトパスワード
 が付かなくなった。
 https://www.raspberrypi.com/news/raspberry-pi-bullseye-update-april-2022/
 https://akkiesoft.hatenablog.jp/entry/20220409/1649471075
