@@ -8,7 +8,7 @@ USBメモリ、USBディスク、USB SSDなどUSB接続ストレージからブ�
 各Raspberry PiでのUSB mass storageからのブート方法については以下のURLに
 まとめられている:
 
-https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md
+https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-boot-modes
 
 ### RPi 4B
 
