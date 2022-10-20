@@ -107,6 +107,10 @@ echo 'mypassword' | openssl passwd -6 -stdin
 
 で作ることができる。
 
+username用には
+
+(echo -n 'username:'; echo 'mypassword' | openssl passwd -6 -stdin) > userconf.txt
+
 ### 起動
 
 配布イメージを書いたらRaspberry Piにつけて起動する。初回起動時には、自動でSDカード上の
