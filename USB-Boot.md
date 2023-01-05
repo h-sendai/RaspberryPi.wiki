@@ -40,6 +40,20 @@ SDカードの``/boot/config.txt``に``program_usb_boot_mode=1``を
 
 ## ストレージの用意
 
+### USBメモリにddでイメージを書く
+
+Linux PCを使ってSDカードに書くのと同様にddコマンドで書く。
+pvコマンドを併用すると書き込み状況がわかる。
+
+```
+pv lite-image.img | dd of=/dev/sdg bs=1M iflag=fullblock oflag=direct
+```
+
+手もとにあるUSBメモリで試してみたがRPi 3では
+- バッファロー 4GBのもの 起動せず
+- グリーンハウス 8GBのもの 起動した
+という結果だった。RPi+では両方で起動した。なにかのタイミングの問題?
+
 ### SDカードをコピーする例
 
 https://www.raspi.jp/2016/08/rpi3-and-pidrive-usbboot/ を見た。

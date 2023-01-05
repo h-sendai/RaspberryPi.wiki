@@ -60,6 +60,10 @@ ddコマンドは
 
 のようにconv=のオプションを付けておく。
 
+pvコマンドを併用すると書き込み状況がわかる:
+
+    pv lite-image.img | dd of=/dev/sdg bs=1M iflag=fullblock oflag=direct
+
 #### sshdの起動
 
 デフォルトではsshdは起動しないようになっている。
