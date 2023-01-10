@@ -25,7 +25,7 @@ Raspberry Pi財団のドキュメント:
 
     sudo vcgencmd bootloader_config
     あるいは
-    sudo rpm-eeprom-config
+    sudo rpi-eeprom-config
 
 ## ファームウェアの更新
 
