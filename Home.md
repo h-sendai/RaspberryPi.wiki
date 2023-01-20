@@ -59,8 +59,13 @@ ddコマンドは
     (MacOS) sudo dd bs=1m if=2017-09-07-raspbian-stretch.img of=/dev/rdiskX conv=sync
 
 のようにconv=のオプションを付けておく。
+Linuxのddコマンドを使うときには``status=progess``を付けておくと
+進行状況がわかる:
+```
+1526726656 bytes (1.5 GB, 1.4 GiB) copied, 67 s, 22.8 MB/s
+```
 
-pvコマンドを併用すると書き込み状況がわかる:
+書き終わりまでの残り時間(の推定値)も表示したい場合はpvコマンドを併用する:
 
     pv lite-image.img | dd of=/dev/sdg bs=1M iflag=fullblock oflag=direct
 
