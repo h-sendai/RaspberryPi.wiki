@@ -55,10 +55,13 @@ SDカードのデバイスファイルはSL 7ではlsblk -Sコマンドでわか
 
 ddコマンドは
 
-    (Linux) sudo dd bs=4M if=2017-09-07-raspbian-stretch.img of=/dev/sdX    conv=fsync
+    (Linux) sudo dd bs=4M if=2017-09-07-raspbian-stretch.img of=/dev/sdX oflag=direct conv=fsync
     (MacOS) sudo dd bs=1m if=2017-09-07-raspbian-stretch.img of=/dev/rdiskX conv=sync
 
-のようにconv=のオプションを付けておく。
+のように``conv=``のオプションを付けておく。Linuxでは``oflag=direct``を付けておく
+ことでメモリキャッシュをバイパスし``status=progress``を付けたときの表示が体感に
+あうようになる。
+
 Linuxのddコマンドを使うときには``status=progess``を付けておくと
 進行状況がわかる:
 ```
