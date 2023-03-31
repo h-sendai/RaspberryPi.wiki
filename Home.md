@@ -120,8 +120,9 @@ echo 'mypassword' | openssl passwd -6 -stdin
 で作ることができる。
 
 環境変数USERのユーザーがログインできるようにするには
+sudoを実行したユーザー名が環境変数SUDO_USERにはいっているのを利用して
 ```
-(echo -n "${USER}:"; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
+(echo -n "${SUDO_USER}:"; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
 ```
 
 ### 起動
