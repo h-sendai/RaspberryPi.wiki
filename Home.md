@@ -122,7 +122,7 @@ echo 'mypassword' | openssl passwd -6 -stdin
 username用には
 
 ```
-(echo -n 'username:'; echo 'mypassword' | openssl passwd -6 -stdin) > userconf.txt
+(echo -n 'username:'; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
 ```
 
 ### 起動
