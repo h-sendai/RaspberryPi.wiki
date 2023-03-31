@@ -119,10 +119,9 @@ echo 'mypassword' | openssl passwd -6 -stdin
 
 で作ることができる。
 
-username用には
-
+環境変数USERのユーザーがログインできるようにするには
 ```
-(echo -n 'username:'; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
+(echo -n "${USER}:"; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
 ```
 
 ### 起動
