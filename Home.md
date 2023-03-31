@@ -248,12 +248,12 @@ apt-getコマンドを使ってソフトウェアのアップデートを行う�
 設定する必要がある)。
 リポジトリサーバーへの名前解決はproxyサーバーで行うので
 Raspberry Pi側では名前解決できなくてもよい。
+(https_proxy=はついで。https proxyサーバーはport 80でよい)    
 
-    % sudo -s
-    root# export http_proxy='http://proxy.server:80/'
-    root# export https_proxy=$http_proxy (ついで。https proxyサーバーはport 80でよい)    
-    root# apt-get update
-    root# apt-get upgrade
+    export http_proxy='http://proxy.server:80/'
+    export https_proxy=$http_proxy 
+    apt-get update
+    apt-get upgrade
 
 ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpdパッケージ
 が入っていれば、設定するだけで使える状態になっている。設定はたとえば
