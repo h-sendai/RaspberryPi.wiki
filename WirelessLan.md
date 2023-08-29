@@ -89,3 +89,15 @@ systemctl enable hostapd.service
 いったんリブートして有線LANの接続性を確認しておく。
 
 続いてwireless LAN機器から接続できるかどうか確認する。
+
+### 参考
+
+https://zenn.dev/technicarium/articles/14396c6c5221fd
+
+### Raspberry Pi 4
+
+Raspberry Pi 4でやってみたが、そもそも
+``ip a``コマンドでwlan0が出なかった。
+(IPアドレスをつけていなくてもip aで普通はでるし
+Raspberry Pi 3ではちゃんとでた)。
+wlan0が壊れているのか?
