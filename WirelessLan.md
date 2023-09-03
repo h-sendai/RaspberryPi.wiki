@@ -92,7 +92,9 @@ systemctl enable hostapd.service
 
 ### 参考
 
-https://zenn.dev/technicarium/articles/14396c6c5221fd
+- routed https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-routed-wireless-access-point
+- bridged https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-bridged-wireless-access-point
+- https://zenn.dev/technicarium/articles/14396c6c5221fd
 
 ### Raspberry Pi 4
 
