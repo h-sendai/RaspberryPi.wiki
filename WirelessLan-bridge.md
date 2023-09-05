@@ -144,3 +144,7 @@ static ip_address=192.168.10.207/24
 したときのbr0のMACアドレスも上と同じでhostapdが起動しているときは
 br0はwlan0のMACアドレスと同一、hostapdを停止するとeth0のMACアドレスと
 同一となる。
+
+以前はbr0のmac addressは``[NetDev]``セクションに``MACAddress=...``がなければ
+systemd-networkdが適当にMACaddressを作ってつけていたようだが。
+関連か: https://github.com/systemd/systemd/issues/19559
