@@ -103,3 +103,35 @@ rsn_pairwise=CCMP
 ## リブート
 
 リブートして無線LAN機器からアクセスしてみる。
+
+## br0とeth0のMACアドレス
+
+もともとのMACアドレスについて
+
+- eth0が``b8:27:eb:XX:YY:ZZ``
+- wlan0が``b8:27:eb:AA:BB:CC``
+
+だったとする。
+
+上の方法のうち、br0のIPアドレスをdhcpからとるようにする設定と
+dhcp discoverなどは``b8:27:eb:XX:YY:ZZ``を使って行われる。
+
+起動後のMACアドレス、IPアドレス、ドライバは次のようになっている
+(br0のMACアドレスがwlan0のMACアドレスと同じ)
+
+```
+br0        192.168.1.100   b8:27:eb:AA:BB:CC brigde   LinkUp  
+eth0       NOIP            b8:27:eb:XX:YY:ZZ smsc95xx LinkUp  
+lo         127.0.0.1       00:00:00:00:00:00 loop     LinkUp  
+wlan0      NOIP            b8:27:eb:AA:BB:CC brcmfmac LinkUp  
+```
+
+systemctl stop hostapdでhostapdを停止させるとbr0のMACアドレスは
+eth0のものと同一になる。
+
+```
+br0        192.168.1.100   b8:27:eb:XX:YY:ZZ brigde   LinkUp  
+eth0       NOIP            b8:27:eb:XX:YY:ZZ smsc95xx LinkUp  
+lo         127.0.0.1       00:00:00:00:00:00 loop     LinkUp  
+wlan0      NOIP            b8:27:eb:AA:BB:CC brcmfmac LinkDown
+```
