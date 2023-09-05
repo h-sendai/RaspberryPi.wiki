@@ -135,3 +135,12 @@ eth0       NOIP            b8:27:eb:XX:YY:ZZ smsc95xx LinkUp
 lo         127.0.0.1       00:00:00:00:00:00 loop     LinkUp  
 wlan0      NOIP            b8:27:eb:AA:BB:CC brcmfmac LinkDown
 ```
+
+/etc/dhcpd.confでbr0のIPアドレスを固定化:
+```
+interface br0
+static ip_address=192.168.10.207/24
+```
+したときのbr0のMACアドレスも上と同じでhostapdが起動しているときは
+br0はwlan0のMACアドレスと同一、hostapdを停止するとeth0のMACアドレスと
+同一となる。
