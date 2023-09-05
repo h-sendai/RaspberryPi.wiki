@@ -43,7 +43,7 @@ Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロー
 * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
 * デスクトップなしイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_arm64/images/
 
-64bitが使えるのはRaspberry Pi 3から。
+64bitが使えるのはRaspberry Pi 3から。Wireless LANもRaspberry Pi 3から付いている。
 
 日付が新しいzipファイルをダウンロードし展開して、SDカードにddコマンドで書く。
 SDカードのデバイスファイルはSL 7ではlsblk -Sコマンドでわかる。
