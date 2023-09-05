@@ -43,12 +43,7 @@ Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロー
 * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
 * デスクトップなしイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_arm64/images/
 
-#### Raspbian (旧)
-
-* マスターサイト: https://www.raspberrypi.org/downloads/raspbian/
-* 国内ミラー: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/
-* デスクトップありイメージ: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/
-* デスクトップなしイメージ: http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian_lite/images/
+64bitが使えるのはRaspberry Pi 3から。
 
 日付が新しいzipファイルをダウンロードし展開して、SDカードにddコマンドで書く。
 SDカードのデバイスファイルはSL 7ではlsblk -Sコマンドでわかる。
