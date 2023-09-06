@@ -343,8 +343,10 @@ console=tty1 console=serial0,115200 (以下略)
 
 ## bootcode.binでearly stage UART (Pre Raspberry Pi 4B)
 
-[Raspberry Piブートモード解説文書](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)にRPi 4B以前のRPiでearly stage UARTを
-有効にする方法が書いてある。
+[Raspberry Piハードウェア解説文書](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
+に
+[RPi 4B以前のRPiでearly stage UARTを有効にする方法](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#bootcode-bin-uart-enable)
+が書いてある。
 
     strings bootcode.bin | grep BOOT_UART
     BOOT_UART=0
@@ -352,6 +354,8 @@ console=tty1 console=serial0,115200 (以下略)
 となることを確認して、bootcode.binをsedで(!)書き換える:
 
     sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
+
+[出力例](raspi3-early-stage-uart.txt)
 
 RPi 4Bの場合はfirmwareがEEPROMに載っているのでEEPROM上の
 設定ファイルを書き換える。
