@@ -113,10 +113,10 @@ rsn_pairwise=CCMP
 
 だったとする。
 
-上の方法のうち、br0のIPアドレスをdhcpからとるようにする設定と
-dhcp discoverなどは``b8:27:eb:XX:YY:ZZ``を使って行われる。
+上の方法のうち、br0のIPアドレスをdhcpでとるように設定しておくと
+dhcp discoverなどはeth0のMACアドレス``b8:27:eb:XX:YY:ZZ``を使って行われる。
 
-起動後のMACアドレス、IPアドレス、ドライバは次のようになっている
+一方起動後のMACアドレス、IPアドレス、ドライバは次のようになっている
 (br0のMACアドレスがwlan0のMACアドレスと同じ)
 
 ```
@@ -127,7 +127,7 @@ wlan0      NOIP            b8:27:eb:AA:BB:CC brcmfmac LinkUp
 ```
 
 systemctl stop hostapdでhostapdを停止させるとbr0のMACアドレスは
-eth0のものと同一になる。
+変化し、eth0のものと同一になる。
 
 ```
 br0        192.168.1.100   b8:27:eb:XX:YY:ZZ brigde   LinkUp  
