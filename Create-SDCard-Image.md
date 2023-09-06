@@ -20,6 +20,7 @@ ddで読み出す。
 PiShrink https://github.com/Drewsif/PiShrink
 を使って縮小する:
 
+```
 # /path/to/pishrink.sh myraspi-64bit.img 
 pishrink.sh v0.1.3
 pishrink.sh: Gathering data ...
