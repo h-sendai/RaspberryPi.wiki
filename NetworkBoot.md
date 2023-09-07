@@ -102,6 +102,13 @@ PID 3252が/etc/dnsmasq.confあるいは/etc/dnsmasq.d/*.confを使うdnsmasqプ
 systemctl start dnsmasqするとOKだが共存の方法はあるのか?
 (メモ: https://kernhack.hatenablog.com/entry/2015/05/05/133203 )
 
+AlmaLinux 8ではlibvirtdが動いていると全てのNICでsysctlの
+``net.ipv4.conf.<NIC>.forwarding``の値が1になっていて
+Raspberry Pi側でデフォルトルートの設定がなされていると
+Raspberry Piが発した外へのパケットを送信してしまう(NATしてないので
+返答はないんだが)。libvirtdをdisableして、リブートすると
+``net.ipv4.conf.<NIC>.forwarding``の値は0になる。
+
 dnsmasqの設定ファイルは/etc/dnsmasq.conf。あるいは/etc/dnsmasq.d/においた*.confファイル。
 Raspberry Piのネットワークブートに使う設定ファイルはSL6、7とでpxe-serviceの行が違っている。
 
@@ -269,7 +276,8 @@ Plusが付かないRaspberry Pi 3でネットワークブートを試みると�
 ネットワークスイッチによってブートできたり、できなかったりする。
 起動できないというのは
 dnsmasq等を動かしているサーバーでtcpdumpを起動して
-RPiの電源をいれてもパケットが一個もでない状態。
+RPiの電源をいれてもpxeのパケットが一個も出ない状態である。
+(SDカードから起動するとふつうにネットワーク接続できている)。
 
 ネットワークブートできたスイッチ:
 
@@ -278,27 +286,9 @@ RPiの電源をいれてもパケットが一個もでない状態。
 ネットワークブートできなかったスイッチ:
 
 - CentreCom GS 908S-TP
-- CentreCom GS908XL v2
+- CentreCom GS 908XL V2
 
-- CentreCOM GS 908XL V2 (フラッドモード機能付き)にRasPi 3、サーバーを接続したら
-ネットワークブートしなかった。サーバー側でパケットキャプチャしたがRasPi 3からパケットが
-1個もでてきていなかった。ハブのLEDを見てみたらリンクはあがっている(消灯していたのが
-点灯に変化する)。このスイッチはフラッドモードがあるが、フラッドモード
-オン、オフの両方で同じ症状だった。
-RasPi 3 - CentreCOM GS 908TPL - CentreCOM GS 908XL V2 - Server だとOK。
-SDカードからRaspbianを起動させるGS908XL V2と普通につながる。ネットワークブートのときだけ
-最初のパケットが出ない。理由は不明。
-
-- CentreCOM GS 908XL V2 (フラッドモード機能付き)でのネットワークブートについて
-2020-05-27-raspios-buster-lite-armhf.imgで確認してみた。いずれも
-vcgencmd versionで
-May 11 2020 18:59:41
-Copyright (c) 2012 Broadcom
-version 21bfdeee3a6ea823e2113b983390acd1eec8edfb (clean) (release) (start)
-とでてくる状態で試して、ブートOK: Raspberry Pi 3 Model B+, 4 Model 4。
-ブートしない: Raspberry Pi 3 Model B (plusなし)。ブートしない状況は
-以前と変わらず、スイッチのLEDは消灯から点灯に変化するが
-サーバー側tcpdumpでキャプチャするとパケットがきていない状態。
+RPi 3+、4ではこれらのスイッチでもネットワークブートできる。
 
 ## 組織内DHCPサーバーがすでにある場合
 
