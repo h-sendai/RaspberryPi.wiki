@@ -78,8 +78,9 @@ https://akkiesoft.hatenablog.jp/entry/20220409/1649471075
 画面なしに起動する場合は
 Raspberry Pi Imager toolを使うときはsettingsボタンをおして、
 Advanced Optionsメニューからユーザー名とパスワードを登録する。
-Raspberry Pi Imager toolを使わないときはuserconfあるいは
-userconf.txtファイルを作ってそのなかに
+Raspberry Pi Imager toolを使わないときは、 SDカード上のブートパーティション
+(ふたつできるパーティションのうち小さいほう。FATになっている)
+をマウントし、 ``userconf``あるいは``userconf.txt``ファイルを作ってそのなかに
 ``username:encrpyted_password``
 を書いておく。encrypted_passwordはopensslを使って
 
