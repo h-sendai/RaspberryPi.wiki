@@ -67,31 +67,6 @@ Linuxのddコマンドを使うときには``status=progess``を付けておく�
 
     pv lite-image.img | dd of=/dev/sdg bs=1M iflag=fullblock oflag=direct
 
-#### sshdの起動
-
-デフォルトではsshdは起動しないようになっている。
-最初の起動時からsshdでアクセスしたい場合はブートパーティション
-(ふたつできるパーティションのうち小さいほう。FATになっている)
-にsshという名前の空のファイルを作っておく。SDカードデバイスが
-/dev/sdeだとすると
-
-    mount /dev/sde1 /mnt
-    touch /mnt/ssh
-
-#### 初回起動時のファイルシステム拡張
-
-初回起動時に自動でファイルシステムが拡張されるが、拡張されないようにするには
-ddでイメージを書いたあと /boot パーティションをマウントし、cmdline.txt:
-
-    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=PARTUUID=a8fe70f4-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet init=/usr/lib/raspi-config/init_resize.sh
-
-から init=/usr/lib/raspi-config/init_resize.sh を削除しておく。
-https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand-filesystem-during-first-boot
-
-あるいはネットワークブートのためにimgファイルからファイルをぬきだして
-起動したのでcmdline.txtにinit=の記述がない場合には
-/etc/init.d/resize2fs_onceファイルを消す。
-
 #### デフォルトユーザーとパスワード
 
 2022-04のアップデートでpiデフォルトユーザーとデフォルトパスワード
@@ -119,6 +94,31 @@ sudoを実行したユーザー名が環境変数SUDO_USERにはいっている�
 ```
 (echo -n "${SUDO_USER}:"; echo 'mypassword' | openssl passwd -6 -stdin) > /mnt/userconf.txt
 ```
+
+#### sshdの起動
+
+デフォルトではsshdは起動しないようになっている。
+最初の起動時からsshdでアクセスしたい場合はブートパーティション
+(ふたつできるパーティションのうち小さいほう。FATになっている)
+にsshという名前の空のファイルを作っておく。SDカードデバイスが
+/dev/sdeだとすると
+
+    mount /dev/sde1 /mnt
+    touch /mnt/ssh
+
+#### 初回起動時のファイルシステム拡張
+
+初回起動時に自動でファイルシステムが拡張されるが、拡張されないようにするには
+ddでイメージを書いたあと /boot パーティションをマウントし、cmdline.txt:
+
+    dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=PARTUUID=a8fe70f4-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet init=/usr/lib/raspi-config/init_resize.sh
+
+から init=/usr/lib/raspi-config/init_resize.sh を削除しておく。
+https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand-filesystem-during-first-boot
+
+あるいはネットワークブートのためにimgファイルからファイルをぬきだして
+起動したのでcmdline.txtにinit=の記述がない場合には
+/etc/init.d/resize2fs_onceファイルを消す。
 
 ### 起動
 
