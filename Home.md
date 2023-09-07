@@ -36,12 +36,12 @@ Raspberry Pi OSあるいはRaspberry Pi OS Liteのイメージをダウンロー
 #### Raspberry Pi OS (2020年5月にRaspbianからRaspberry Pi OSに改名された)
 
 * マスターサイト: https://www.raspberrypi.org/downloads/raspberry-pi-os/
-* 国内ミラー (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_armhf/
-* 国内ミラー (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_arm64/
-* デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
-* デスクトップありイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_arm64/images/
-* デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
-* デスクトップなしイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_arm64/images/
+* 国内ミラー (armhf、32bit): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_armhf/
+    * デスクトップありイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_armhf/images/
+    * デスクトップなしイメージ (armhf): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_armhf/images/
+* 国内ミラー (arm64、64bit): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_arm64/
+    * デスクトップありイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_full_arm64/images/
+    * デスクトップなしイメージ (arm64): http://ftp.jaist.ac.jp/pub/raspberrypi/raspios_lite_arm64/images/
 
 64bitが使えるのはRaspberry Pi 3から。Wireless LANもRaspberry Pi 3から付いている。
 
