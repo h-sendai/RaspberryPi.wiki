@@ -2,8 +2,8 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 
 ## 情報のありか
 
-- [Raspberry Piブートモード解説文書](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/)
-- Raspberry Pi財団のチュートリアル: [NETWORK BOOT YOUR RASPBERRY PI](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/net_tutorial.md)
+- [Raspberry Piブートモード解説文書](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-boot-modes)
+- Raspberry Pi財団のチュートリアル: [Network Boot your Raspberry Pi](https://www.raspberrypi.com/documentation/computers/remote-access.html#network-boot-your-raspberry-pi)
 - [Raspberry Pi 3でPXEネットワークブート](http://akkiesoft.hatenablog.jp/entry/20160806/1470411342)
 - [Raspberry Piで簡単にネットワークブートができるようになったよ、という話](https://qiita.com/ysugi/items/ee88eed56e0234028228)
 
@@ -17,8 +17,8 @@ SDカードにbootcode.binというファイルをおくだけで
 Raspberry Pi 4ではeepromが新設されそのなかにfirmwareが入っていて
 そこでブート順番が決まります。ネットワークブートするには
 firmwareを書き換える必要があります。
-[Raspberry Pi財団のPi Bootlader Configuration](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md)にその方法が書いてあります。サーバー側設定は
-下記のとおりでOKです。
+[Raspberry Pi財団のPi Bootlader Configuration](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-4-boot-eeprom)
+にその方法が書いてあります。サーバー側設定は下記のとおりでOKです。
 
 ## 動作
 
