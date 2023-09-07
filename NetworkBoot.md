@@ -6,6 +6,7 @@ Raspyberry Pi 3でネットワークブートするためのメモ
 - Raspberry Pi財団のチュートリアル: [Network Boot your Raspberry Pi](https://www.raspberrypi.com/documentation/computers/remote-access.html#network-boot-your-raspberry-pi)
 - [Raspberry Pi 3でPXEネットワークブート](http://akkiesoft.hatenablog.jp/entry/20160806/1470411342)
 - [Raspberry Piで簡単にネットワークブートができるようになったよ、という話](https://qiita.com/ysugi/items/ee88eed56e0234028228)
+- [Known Problems](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#known-problems)
 
 Raspberry Pi 3では、SDカードなしでネットワークブートすることが可能です。
 Raspberry Pi 2ではSDカードなしのネットワークブートはできないようです。
