@@ -116,7 +116,8 @@ SL 7, CentOS 8用
     tftp-root=/var/tftpboot
     log-dhcp
     dhcp-host=00:01:02:03:04:05,192.168.10.10,infinite
-    
+    dhcp-option=3
+
 SL 6用
 
     port=0
@@ -143,6 +144,9 @@ SL 6と7とで違うのはこの行だけ。
 - tftp-rootでtftpのルートディレクトリを指定。
 - log-dhcpでdhcpのログをとる。ログはsudo journalctlで読める。
 - dhcp-hostで固定IPアドレスを割り当てる。MACアドレス,IPアドレス,DHCPリース時間の順に書く。
+- dhcp-option=3がない場合はRPi起動後にdhcpサーバーがデフォルトルートとして
+セットされている。デフォルトルートを設定しないようにするために
+この行を追加している。
 
 dnsmasqを起動:
 
@@ -258,6 +262,23 @@ tcpdumpするなりしてパケットがきているかどうか見るなどす�
 Raspi側で引けなくてもよい)。
 
 ## トラブル
+
+### Raspberry Pi 3
+
+Plusが付かないRaspberry Pi 3でネットワークブートを試みると、
+ネットワークスイッチによってブートできたり、できなかったりする。
+起動できないというのは
+dnsmasq等を動かしているサーバーでtcpdumpを起動して
+RPiの電源をいれてもパケットが一個もでない状態。
+
+ネットワークブートできたスイッチ:
+
+- CentreCom GS 908TPL v2
+
+ネットワークブートできなかったスイッチ:
+
+- CentreCom GS 908S-TP
+- CentreCom GS908XL v2
 
 - CentreCOM GS 908XL V2 (フラッドモード機能付き)にRasPi 3、サーバーを接続したら
 ネットワークブートしなかった。サーバー側でパケットキャプチャしたがRasPi 3からパケットが
