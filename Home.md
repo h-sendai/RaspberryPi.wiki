@@ -120,7 +120,7 @@ https://raspberrypi.stackexchange.com/questions/56621/temporarily-disable-expand
 cmdline.txtに``init=/usr/lib/raspi-config/init_resize.sh``
 の記述がない場合には(たとえばネットワークブートのためにすでに起動している
 SDカードからファイルをぬきだした場合など)、
-/etc/init.d/resize2fs_onceファイルを消す。
+``/etc/init.d/resize2fs_once``ファイルを消す。
 
 ### 起動
 
