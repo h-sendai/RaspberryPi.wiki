@@ -282,6 +282,7 @@ RPiの電源をいれてもpxeのパケットが一個も出ない状態であ�
 
 ネットワークブートできたスイッチ:
 
+- [CentreCom GS 908TPL](https://www.allied-telesis.co.jp/products/list/switch/gs908tpl/catalog.html)
 - [CentreCom GS 908TPL v2](https://www.allied-telesis.co.jp/products/list/switch/gs908tplv2/catalog.html)
 - [NetGear GS105](https://www.netgear.com/jp/business/wired/switches/unmanaged/gs105/)
 
