@@ -283,14 +283,14 @@ LEDが点灯しリンクアップしているが、その後RPi 3側からパケ
 
 ネットワークブートできたスイッチ:
 
-- [CentreCom GS 908TPL](https://www.allied-telesis.co.jp/products/list/switch/gs908tpl/catalog.html)
-- [CentreCom GS 908TPL v2](https://www.allied-telesis.co.jp/products/list/switch/gs908tplv2/catalog.html)
+- [CentreCom GS 908TPL](https://www.allied-telesis.co.jp/products/list/switch/gs908tpl/catalog.html) 「2010年7月現在」と書いてある。
+- [CentreCom GS 908TPL v2](https://www.allied-telesis.co.jp/products/list/switch/gs908tplv2/catalog.html) 「2022年8月現在」と書いてある。
 - [NetGear GS105](https://www.netgear.com/jp/business/wired/switches/unmanaged/gs105/)
 
 ネットワークブートできなかったスイッチ:
 
-- [CentreCom GS 908S-TP](https://www.allied-telesis.co.jp/products/list/switch/gs908s_tp/catalog.html)
-- [CentreCom GS 908XL V2](https://www.allied-telesis.co.jp/products/list/switch/gs900xlv2/catalog.html)
+- [CentreCom GS 908S-TP](https://www.allied-telesis.co.jp/products/list/switch/gs908s_tp/catalog.html) 「2014年9月現在」と書いてある。
+- [CentreCom GS 908XL V2](https://www.allied-telesis.co.jp/products/list/switch/gs900xlv2/catalog.html) 「2017年4月現在」と書いてある。
 
 RPi 3+、4ではRPi 3でネットワークブートできなかったスイッチでも正常に
 ネットワークブートできる。
