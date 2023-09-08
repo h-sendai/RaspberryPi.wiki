@@ -259,6 +259,17 @@ tcpdumpするなりしてパケットがきているかどうか見るなどす�
 
 で出なくなる。
 
+## 起動時のログ
+
+シリアルコンソールを有効化しておいたときのネットワークブート時の
+[ブート時のログ](network-boot-uart.log.txt)
+
+``/var/tftpboot/bootcode.bin``を
+```
+sed -i -e "s/BOOT_UART=0/BOOT_UART=1/" bootcode.bin
+```
+によりearly stage UARTのログも出るようにしたときのログ。
+
 ## パッケージの更新、インストール
 
 - NFSサーバー側でセットできれば楽かもしれない(Todo)。
