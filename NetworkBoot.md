@@ -282,14 +282,16 @@ RPiの電源をいれてもpxeのパケットが一個も出ない状態であ�
 
 ネットワークブートできたスイッチ:
 
-- CentreCom GS 908TPL v2
+- [CentreCom GS 908TPL v2](https://www.allied-telesis.co.jp/products/list/switch/gs908tplv2/catalog.html)
+- [NetGear GS105](https://www.netgear.com/jp/business/wired/switches/unmanaged/gs105/)
 
 ネットワークブートできなかったスイッチ:
 
-- CentreCom GS 908S-TP
-- CentreCom GS 908XL V2
+- [CentreCom GS 908S-TP](https://www.allied-telesis.co.jp/products/list/switch/gs908s_tp/catalog.html)
+- [CentreCom GS 908XL V2](https://www.allied-telesis.co.jp/products/list/switch/gs900xlv2/catalog.html)
 
-RPi 3+、4ではこれらのスイッチでもネットワークブートできる。
+RPi 3+、4ではRPi 3でネットワークブートできなかったスイッチでも正常に
+ネットワークブートできる。
 
 ## 組織内DHCPサーバーがすでにある場合
 
