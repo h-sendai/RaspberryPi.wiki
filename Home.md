@@ -69,10 +69,13 @@ Linuxのddコマンドを使うときには``status=progess``を付けておく�
 
 #### デフォルトユーザーとパスワード
 
-2022-04のアップデートでpiデフォルトユーザーとデフォルトパスワード
+2022-04のアップデートでRaspberry Pi OS Bullseysでは
+piデフォルトユーザーとデフォルトパスワード
 が付かなくなった。
 https://www.raspberrypi.com/news/raspberry-pi-bullseye-update-april-2022/
 https://akkiesoft.hatenablog.jp/entry/20220409/1649471075
+(Raspberry Pi OS Busterではたとえば2023-05-03-raspios-buster-armhf-lite.img
+でも依然としてpiユーザーが登録されている)。
 
 最初の起動でユーザー名とパスワードを登録する画面がでるらしい。
 画面なしに起動する場合は
