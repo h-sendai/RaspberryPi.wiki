@@ -424,5 +424,9 @@ pathを設定したあと
 ライブラリの準備などはDebian Multiarchの機能を使ったほうがべんりそうだ。
 [別ページ](CrossCompile_on_Debian)
 
+### カーネルCONFIG_HZ
 
-
+bullseysベースのカーネルだとCONFIG_HZ=250になっていることに気がついた。
+busterだと
+2023-05-03-raspios-buster-armhf-lite.img (32bit)でカーネルバージョンが
+5.10.103-v7+ のものは以前と同様CONFIG_HZ=100であった。
