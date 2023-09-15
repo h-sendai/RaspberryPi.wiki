@@ -3,8 +3,18 @@
 Raspberry Piにはwireless LANインターフェイスが付いている。
 これを使ってアクセスポイントを作ってみる。
 
+## 解説文書
+- routedにする場合 https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-routed-wireless-access-point
+- bridgedにする場合 https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-bridged-wireless-access-point
+
+以下、routedにする場合を参考にパケットをフォワードしないで
+
 - Raspberry Pi経由で外には出れないようにする
 - IPアドレスはdhcpで割り振られるようにする
+
+のメモ。
+
+[bridge接続を試したときのメモ](WirelessLan-bridge)も書いておいた。
 
 ## ソフトウェアインストール
 
@@ -92,9 +102,6 @@ systemctl enable hostapd.service
 
 ### 参考
 
-- routed https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-routed-wireless-access-point
-- bridged https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-bridged-wireless-access-point
-  ここにかかれている方法でbridge接続してみて接続できることを確認した。 [WirelessLan-bridge.md](WirelessLan-bridge)
 - https://zenn.dev/technicarium/articles/14396c6c5221fd
 
 ### Raspberry Pi 4
