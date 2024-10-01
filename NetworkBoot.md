@@ -168,6 +168,25 @@ dnsmasqを起動:
     リブート後に自動起動するには
     chkconfig dnsmasq on
 
+(注)
+
+``interface=enp2s0``と設定しても``lsof -Pi``でみると
+
+```
+dnsmasq   1815 dnsmasq    4u  IPv4  35872      0t0  UDP *:67
+```
+
+と``*:67``となっていて全NICでlistenしているようだが、
+``interface=enp2s0``以外のNICにパケットをなげるとtcpdumpでみて
+```
+(他ホストから echo hello | nc -u dnsmasq-host 67として、dnsmasqを
+起動したホストでtcpdump。helloは正しくないdhcpパケットなのでunknownとでる)
+
+10:13:54.501526 IP 10.105.52.183.38395 > 10.105.52.45.67: BOOTP/DHCP, unknown (0x68), length 6
+10:13:54.501567 IP 10.105.52.45 > 10.105.52.183: ICMP host 10.105.52.45 unreachable - admin prohibited filter, length 42
+```
+となるのでlistenしていない(はず)。(注おわり)
+
 TFTPサーバー用コンテンツ。/var/tftpboot/12345678 (12345678はRaspberry Piの
 シリアル番号)とディレクトリを作って/boot以下のファイルをコピー。ただし
 bootcode.binはTFTPサーバールートディレクトリ直下に置く(RPi 4から不要に
