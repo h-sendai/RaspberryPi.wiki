@@ -177,15 +177,29 @@ dnsmasq   1815 dnsmasq    4u  IPv4  35872      0t0  UDP *:67
 ```
 
 と``*:67``となっていて全NICでlistenしているようだが、
-``interface=enp2s0``以外のNICにパケットをなげるとtcpdumpでみて
-```
-(他ホストから echo hello | nc -u dnsmasq-host 67として、dnsmasqを
-起動したホストでtcpdump。helloは正しくないdhcpパケットなのでunknownとでる)
+``interface=``以外で指定したNICを
+``tcpdump -i eth100 port 68 or port 67``してみるとrequestがきても
+応答していない。ソースを見てみると``SO_BINDTODEVICE``をsetsockopt()
+している。自分でtcpサーバーを作って
 
-10:13:54.501526 IP 10.105.52.183.38395 > 10.105.52.45.67: BOOTP/DHCP, unknown (0x68), length 6
-10:13:54.501567 IP 10.105.52.45 > 10.105.52.183: ICMP host 10.105.52.45 unreachable - admin prohibited filter, length 42
 ```
-となるのでlistenしていない(はず)。(注おわり)
++    char *if_name = "exp0";
++    socklen_t optlen = 4;
++    if (setsockopt(listenfd, SOL_SOCKET, SO_BINDTODEVICE, if_name, optlen)) {
++        warn("setsockopt SO_BINDTODIVCE");
++        return -1;
++    }
++
+     if (listen(listenfd, 10) < 0) {
+         warn("listen");
+         return -1;
+```
+
+してlisten()すると``lsof -Pi``では``TCP *:1234 (LISTEN)``となっているが
+``exp0``以外のNICに到着したパケットはRESETが返っている。ということで
+``lsof -Pi``で``UDP *:67``となっていても``interface=``をちゃんと指定
+しておけば組織内LAN用NICがあるPCでもだいじょうぶ。
+(注おわり)
 
 TFTPサーバー用コンテンツ。/var/tftpboot/12345678 (12345678はRaspberry Piの
 シリアル番号)とディレクトリを作って/boot以下のファイルをコピー。ただし
