@@ -259,6 +259,9 @@ Raspberry Pi側では名前解決できなくてもよい。
 ProxyサーバーとしてはApache httpdが使える。SL7/CentOS7ではhttpdパッケージ
 が入っていれば、設定するだけで使える状態になっている。設定はたとえば
 /etc/httpd/conf.d/proxy.confに以下のように書いてsystemctl restart httpdする。
+SELinuxが有効な場合は
+``setsebool -P httpd_can_network_connect on``
+が必要。
 
     ProxyRequests On
     ProxyVia On
