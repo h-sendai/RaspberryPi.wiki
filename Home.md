@@ -204,6 +204,8 @@ sshdを起動するように設定するには、モニター、キーボード�
 
 ### static IPアドレス
 
+#### Debian 11 (bullseysおよびそれ以前)
+
 static IPアドレスを付ける場合は/etc/dhcpcd.confを編集する。
 デフォルトルーター無し、dns lookup無しなら下のように2行有効にすればよい。
 
@@ -212,6 +214,11 @@ static IPアドレスを付ける場合は/etc/dhcpcd.confを編集する。
     #static ip6_address=fd51:42f8:caae:d92e::ff/64
     #static routers=192.168.0.1
     #static domain_name_servers=192.168.0.1 8.8.8.8 fd51:42f8:caae:d92e::1
+
+#### Debian 12 (bookworm以降)
+
+NetworkManagerで設定する。nmtuiがあるので端末エミュレータからも
+GUIで設定できる。
 
 ### ホスト名の設定
 
