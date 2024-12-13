@@ -443,3 +443,32 @@ bullseysベースのカーネルだとCONFIG_HZ=250になっていることに�
 busterだと
 2023-05-03-raspios-buster-armhf-lite.img (32bit)でカーネルバージョンが
 5.10.103-v7+ のものは以前と同様CONFIG_HZ=100であった。
+
+### cgroup
+
+bookwormではmemory以外のcgroupは有効になっている。memoryも有効にするには
+``/boot/firmware/cmdline.txt``に
+```
+cgroup_enable=memory cgroup_memory=1
+```
+を追加する。追加した結果
+```
+console=serial0,115200 console=tty1 root=PARTUUID=XXXXXXXX-YY rootfstype=ext4 fsck.repair=yes rootwait cgroup_enable=memory cgroup_memory=1
+```
+となる。
+有効になったかどうかは``cat /proc/cgroups``でわかる:
+```
+% cat /proc/cgroups
+#subsys_name	hierarchy	num_cgroups	enabled
+cpuset	0	80	1
+cpu	0	80	1
+cpuacct	0	80	1
+blkio	0	80	1
+memory	0	80	1
+devices	0	80	1
+freezer	0	80	1
+net_cls	0	80	1
+perf_event	0	80	1
+net_prio	0	80	1
+pids	0	80	1
+```
