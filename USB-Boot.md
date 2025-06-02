@@ -94,3 +94,9 @@ SDカードをぬいたRaspberry Pi 3B+に接続しブートしてみた。
 SDカード同様、最初のブートでディスク領域をメディアいっぱいに広げ、
 自動でリブートした。
 
+## SSD USBデバイス
+
+たとえば BuffatoのUSB接続SSD
+https://www.buffalo.jp/product/detail/ssd-pst1.0u3-ba.html
+は小さくてよいのではないか(使ったことはない)。
+
